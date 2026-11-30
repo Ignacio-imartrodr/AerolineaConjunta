@@ -1,0 +1,21 @@
+N es el número correspondiente de entrada.
+Copia la conversación en Bitacora\conversaciones\entrada_N.txt
+Añade la entrada en Bitacora\Bitacora de IA.txt
+
+Entrada N
+________________
+Alumno: imartrodr / scarbmora
+Fecha: dd/mm/aaaa
+Herramienta: [modelo de IA]
+Forma de uso: Tutor / Documentación / Pareja / Revisor / Probador / Depurador
+Para qué: [Qué necesitaba resolver o entender]
+
+Mi prompt: [prompt enviado literalmente]
+Qué me respondió: [resumen de la respuesta]
+Qué hice con la respuesta: La acepté tal cual / La modifiqué / La rechacé
+Explica qué cambiaste o por qué la rechazaste: [motivo de respuesta anterior]
+Cómo comprobé que era correcto: [casos probados, documentación consultada, etc.]
+¿La IA se equivocó o usó algo no permitido? No / Sí, [explica qué y cómo lo detectaste.]
+Código afectado: [clase y método.] 
+¿Lo marcaste con // IA?: Sí / No
+-------------------------------------

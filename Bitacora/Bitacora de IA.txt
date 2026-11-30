@@ -1,0 +1,28 @@
+Entrada 1
+________________
+Alumno: imartrodr
+Fecha: 30/11/2026
+Herramienta: GitHub Copilot en VS Code
+Forma de uso: Probador
+Para qué: Generar casos de prueba para el código de aeropuerto y añadir datos ficticios relacionados a la base SQLite
+
+Mi prompt:
+Genera casos de prueba y añade ejemplos a la base de datos. Al terminar genera una entrada siguíendo el esquema de @attachment:Plantilla Bitácora de uso de IA.pdf
+
+Qué me respondió (resumen):
+Se añadieron dos pruebas unitarias para normalizar el código de aeropuerto y rechazar null. Se cargaron 3 aeropuertos, 2 modelos, 2 aviones, 2 vuelos, 2 pasajeros, 2 reservas, 3 billetes, 2 equipajes y 2 tripulantes con sus asignaciones.
+
+Qué hice con la respuesta: La modifiqué
+
+Explica qué cambiaste o por qué la rechazaste:
+Cambié la prueba de integración JPA prevista por pruebas unitarias.
+
+Cómo comprobé que era correcto: casos probados, documentación consultada, etc.
+Ejecuté mvnw con -Dmaven.main.skip=true y -Dtest=AeropuertoTests: 2 pruebas pasaron. Consultas SQL confirmaron los registros y las relaciones de vuelos, aeropuertos, billetes, equipajes y tripulación.
+
+¿La IA se equivocó o usó algo no permitido? 
+Sí. La primera consulta DBCode usó aerolinea.db como nombre de base y falló, consulté las bases disponibles y corregí a main. 
+
+Código afectado:
+AeropuertoTests.java, normalizaCodigoDeAeropuertoAlAsignarlo() y rechazaCodigoDeAeropuertoNulo(). Marcado con // IA.
+------------------------------------------------
