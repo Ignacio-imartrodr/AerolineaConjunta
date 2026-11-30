@@ -1,6 +1,7 @@
 package com.si.aerolinea.model;
 
 import java.time.LocalDateTime;
+import java.util.Set;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -50,7 +51,7 @@ public class Vuelo {
 
     @ManyToMany
     @JoinTable(name = "vuelo_tripulacion")
-    private Tripulante tripulante;
+    private Set<Tripulante> tripulantes;
 
     public Vuelo(String codigoVuelo, LocalDateTime salidaProgramada, LocalDateTime llegadaProgramada,
             String puertaEmbarque, EstadoVuelo estado) {

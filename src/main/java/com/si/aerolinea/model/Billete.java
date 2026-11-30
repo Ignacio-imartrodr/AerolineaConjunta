@@ -38,7 +38,7 @@ public class Billete {
     @Column(nullable = false)
     private boolean embarcado;
 
-    @OneToMany(mappedBy = "billete", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ManyToOne
     @JoinColumn(name = "reserva_id", nullable = false)
     private Reserva reserva;
 
@@ -50,7 +50,7 @@ public class Billete {
     @JoinColumn(name = "vuelo_id", nullable = false)
     private Vuelo vuelo;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "billete", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Equipaje> equipajes;
 
     public Billete(String asiento, ClaseBillete clase, BigDecimal precio, boolean facturado, boolean embarcado) {
