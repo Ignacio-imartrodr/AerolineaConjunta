@@ -1,19 +1,36 @@
 package com.si.aerolinea.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
-public class Modelo_Avion {
+@Table(name = "modelos_avion")
+public class ModeloAvion {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "modelo_id")
     private Long id;
+
+    @Column(nullable = false)
     private String fabricante;
+    
+    @Column(unique = true, nullable = false)
     private String nombre;
+    
+    @Column(nullable = false)
     private Integer numFilas;
+    
+    @Column(nullable = false)
     private Integer asientosPorFila;
+    
+    @Column(nullable = true)
     private Integer autonomiaKm;
 
-    public Modelo_Avion(String fabricante, String nombre, Integer numFilas, Integer asientosPorFila,
+    public ModeloAvion(String fabricante, String nombre, Integer numFilas, Integer asientosPorFila,
             Integer autonomiaKm) {
         this.fabricante = fabricante;
         this.nombre = nombre;
@@ -22,7 +39,7 @@ public class Modelo_Avion {
         this.autonomiaKm = autonomiaKm;
     }
 
-    public Modelo_Avion() {
+    public ModeloAvion() {
     }
 
     public Long getId() {

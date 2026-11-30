@@ -2,26 +2,36 @@ package com.si.aerolinea.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
-public class Aeropuesto {
+public class Aeropuerto {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(unique = true)
+
+    @Column(unique = true, nullable = false, length = 3)
     private String codigolata;
+
+    @Column(nullable = false)
     private String nombre;
+
+    @Column(nullable = false)
     private String ciudad;
+    
+    @Column(nullable = false)
     private String pais;
 
-    public Aeropuesto(String codigolata, String nombre, String ciudad, String pais) {
+    public Aeropuerto(String codigolata, String nombre, String ciudad, String pais) {
         this.codigolata = codigolata;
         this.nombre = nombre;
         this.ciudad = ciudad;
         this.pais = pais;
     }
 
-    public Aeropuesto() {
+    public Aeropuerto() {
     }
 
     public Long getId() {
@@ -37,7 +47,10 @@ public class Aeropuesto {
     }
 
     public void setCodigolata(String codigolata) {
-        this.codigolata = codigolata;
+        if (codigolata == null) {
+            throw new IllegalArgumentException("El codigolata no puede ser null");
+        }
+        this.codigolata = codigolata.trim().toUpperCase();
     }
 
     public String getNombre() {
