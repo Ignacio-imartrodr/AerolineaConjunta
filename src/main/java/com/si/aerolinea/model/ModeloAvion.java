@@ -17,16 +17,16 @@ public class ModeloAvion {
 
     @Column(nullable = false)
     private String fabricante;
-    
+
     @Column(unique = true, nullable = false)
     private String nombre;
-    
+
     @Column(nullable = false)
     private Integer numFilas;
-    
+
     @Column(nullable = false)
     private Integer asientosPorFila;
-    
+
     @Column(nullable = true)
     private Integer autonomiaKm;
 

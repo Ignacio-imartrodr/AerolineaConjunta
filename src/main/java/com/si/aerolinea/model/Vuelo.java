@@ -7,30 +7,50 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
 @Entity
-@Table(name = "vuelos", uniqueConstraints = @UniqueConstraint(columnNames = {"codigoVuelo", "salidaProgramada"}))
+@Table(name = "vuelos", uniqueConstraints = @UniqueConstraint(columnNames = { "codigoVuelo", "salidaProgramada" }))
 public class Vuelo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
+
     @Column(nullable = false)
     private String codigoVuelo;
-    
+
     @Column(nullable = false)
     private LocalDateTime salidaProgramada;
-    
+
     @Column(nullable = false)
     private LocalDateTime llegadaProgramada;
-    
+
     @Column(nullable = false)
     private String puertaEmbarque;
 
     @Column(nullable = false)
     private EstadoVuelo estado;
+
+    @ManyToOne
+    @JoinColumn(name = "avion_id")
+    private Avion avion;
+
+    @ManyToOne
+    @JoinColumn(name = "origen_id")
+    private Aeropuerto aeropuertoOrigen;
+
+    @ManyToOne
+    @JoinColumn(name = "destino_id")
+    private Aeropuerto aeropuertoDestino;
+
+    @ManyToMany
+    @JoinTable(name = "vuelo_tripulacion")
+    private Tripulante tripulante;
 
     public Vuelo(String codigoVuelo, LocalDateTime salidaProgramada, LocalDateTime llegadaProgramada,
             String puertaEmbarque, EstadoVuelo estado) {

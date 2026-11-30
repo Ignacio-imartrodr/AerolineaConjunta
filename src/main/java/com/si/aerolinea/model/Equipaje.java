@@ -1,10 +1,13 @@
 package com.si.aerolinea.model;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class Equipaje {
@@ -15,6 +18,10 @@ public class Equipaje {
     private String etiqueta;
     private Double pesoKg;
     private TipoEquipaje tipo;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "billete_id")
+    private Billete billete;
 
     public Equipaje(String etiqueta, Double pesoKg, TipoEquipaje tipo) {
         this.etiqueta = etiqueta;
