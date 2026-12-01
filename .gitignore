@@ -32,3 +32,5 @@ build/
 ### VS Code ###
 .vscode/
 src/Sam-webs.txt
+BD/aerolinea.db-shm
+BD/aerolinea.db-wal
