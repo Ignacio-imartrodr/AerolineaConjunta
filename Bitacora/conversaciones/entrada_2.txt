@@ -1,0 +1,10 @@
+Entrada 2 — 01/12/2026
+
+Prompt del usuario:
+Crea un archivo que añada ejemplos a la base de datos con un archivo sql externo donde estan todas las sentencias. Al terminar genera una entrada siguiendo @attachment:Plantilla entrada Bitácora.txt y añadela en @attachment:Bitacora de IA.txt
+
+Respuesta y trabajo realizado:
+Se configuró Spring Boot para cargar BD/datos_ejemplo.sql después de actualizar el esquema. El script inserta datos de ejemplo relacionados de forma repetible e idempotente. Se añadieron esta entrada y su transcripción a la Bitácora.
+
+Comprobación:
+En estado limpio, la ejecución del script insertó 16 filas y la segunda ejecución insertó 0; los registros quedaron comprobados en las diez tablas relacionadas. La primera verificación descubrió duplicados de vuelo porque la tabla no aplica una restricción única efectiva; se corrigió el script con NOT EXISTS. Maven no se pudo ejecutar: el wrapper falló al buscar C:\Users\imartrodr\.m2.

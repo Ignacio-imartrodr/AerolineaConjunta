@@ -10,5 +10,7 @@ public interface BilleteRepository extends JpaRepository<Billete, Long> {
     public default boolean aisgnarAsiento(Billete billete, String modelo){
         //TODO terminar
         return false;
+
+        //List<Billete> findByAsiento(String asiento);
     };
 }

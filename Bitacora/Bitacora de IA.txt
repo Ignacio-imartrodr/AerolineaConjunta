@@ -26,3 +26,31 @@ Sí. La primera consulta DBCode usó aerolinea.db como nombre de base y falló, 
 Código afectado:
 AeropuertoTests.java, normalizaCodigoDeAeropuertoAlAsignarlo() y rechazaCodigoDeAeropuertoNulo(). Marcado con // IA.
 ------------------------------------------------
+
+Entrada 2
+________________
+Alumno: imartrodr
+Fecha: 01/12/2026
+Herramienta: GitHub Copilot en VS Code
+Forma de uso: Pareja
+Para qué: Automatizar la inserción de datos de ejemplo en SQLite usando un archivo SQL externo.
+
+Mi prompt:
+Crea un archivo que añada ejemplos a la base de datos con un archivo sql externo donde estan todas las sentencias. Al terminar genera una entrada siguiendo @attachment:Plantilla entrada Bitácora.txt y añadela en @attachment:Bitacora de IA.txt
+
+Qué me respondió (resumen):
+Configuró Spring Boot para ejecutar al iniciar un script SQL externo en BD/datos_ejemplo.sql. El script inserta ejemplos relacionados de aeropuertos, aviones, vuelos, pasajeros, reservas, billetes, equipajes y tripulación, evitando duplicados al volver a ejecutarse.
+
+Qué hice con la respuesta: La modifiqué
+
+Explica qué cambiaste o por qué la rechazaste:
+La primera comprobación reveló que la tabla vuelos no tiene una restricción de unicidad efectiva en la base existente; añadí una condición NOT EXISTS al script para impedir duplicados.
+
+Cómo comprobé que era correcto: casos probados, documentación consultada, etc.
+Ejecuté el script contra BD/aerolinea.db usando SQLite JDBC. En estado limpio insertó 16 filas; al repetirlo insertó 0. Comprobé los registros de ejemplo en las diez tablas implicadas. No pude ejecutar Maven: el wrapper falló al buscar C:\Users\imartrodr\.m2.
+
+¿La IA se equivocó o usó algo no permitido? Sí, la primera versión usó INSERT OR IGNORE para vuelos, pero la tabla no tenía una restricción única efectiva; lo detecté repitiendo el script y lo corregí con NOT EXISTS.
+
+Código afectado: application.properties y BD/datos_ejemplo.sql.
+¿Lo marcaste con // IA?: No
+-------------------------------------

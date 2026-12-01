@@ -31,6 +31,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Live Share ###
 src/Sam-webs.txt
+
+### BD ###
 BD/aerolinea.db-shm
 BD/aerolinea.db-wal
