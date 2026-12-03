@@ -36,11 +36,11 @@ public interface BilleteRepository extends JpaRepository<Billete, Long> {
 
         ModeloAvion modelo = billete.getVuelo().getAvion().getModelo();
 
-        modelo.getAsientosPorFila();// ABCD...
-        modelo.getNumFilas();// 1 2 3 4...
-        if (modelo.getNumFilas() < numero) {
-
+        if (modelo.getNumFilas() < numero || letra < modelo.getAsientosPorFila()) {
+            return false;
         }
+
+        billete.setAsiento(asiento);
 
         return true;
     };
