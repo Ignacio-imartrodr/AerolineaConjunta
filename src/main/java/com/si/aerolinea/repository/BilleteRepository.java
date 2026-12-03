@@ -15,7 +15,6 @@ import com.si.aerolinea.model.ModeloAvion;
 
 public interface BilleteRepository extends JpaRepository<Billete, Long> {
     public default boolean aisgnarAsiento(Billete billete, String asiento) {
-        // TODO terminar
         if (billete == null || asiento == null) {
             return false;
         }
@@ -27,16 +26,16 @@ public interface BilleteRepository extends JpaRepository<Billete, Long> {
             }
         }
 
-        int letra = 'A' - Character.toUpperCase(asiento.charAt(asiento.length() - 1)); // Asiento por fila
-        int numero = Integer.getInteger(asiento.substring(0, asiento.length() - 1), -1); // Num fila
+        int letra = 'A' - Character.toUpperCase(asiento.charAt(asiento.length() - 1)) + 1; // Asiento por fila
+        int numero = Integer.getInteger(asiento.substring(0, asiento.length() - 1), -1); // Núm fila
 
-        if (numero < 1 || letra < 0) {
+        if (numero < 1 || letra < 1) {
             return false;
         }
 
         ModeloAvion modelo = billete.getVuelo().getAvion().getModelo();
 
-        if (modelo.getNumFilas() < numero || letra < modelo.getAsientosPorFila()) {
+        if (modelo.getNumFilas() < numero || modelo.getAsientosPorFila() < letra) {
             return false;
         }
 

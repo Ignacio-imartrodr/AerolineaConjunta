@@ -30,27 +30,55 @@ AeropuertoTests.java, normalizaCodigoDeAeropuertoAlAsignarlo() y rechazaCodigoDe
 Entrada 2
 ________________
 Alumno: imartrodr
-Fecha: 01/12/2026
+Fecha: 03/12/2026
 Herramienta: GitHub Copilot en VS Code
 Forma de uso: Pareja
-Para qué: Automatizar la inserción de datos de ejemplo en SQLite usando un archivo SQL externo.
+Para qué: Añadir ejemplos relacionados a la base de datos SQLite mediante un archivo SQL externo y documentar el trabajo en la Bitácora.
 
 Mi prompt:
 Crea un archivo que añada ejemplos a la base de datos con un archivo sql externo donde estan todas las sentencias. Al terminar genera una entrada siguiendo @attachment:Plantilla entrada Bitácora.txt y añadela en @attachment:Bitacora de IA.txt
 
 Qué me respondió (resumen):
-Configuró Spring Boot para ejecutar al iniciar un script SQL externo en BD/datos_ejemplo.sql. El script inserta ejemplos relacionados de aeropuertos, aviones, vuelos, pasajeros, reservas, billetes, equipajes y tripulación, evitando duplicados al volver a ejecutarse.
+Configuró Spring Boot para cargar al iniciar BD/datos_ejemplo.sql después de actualizar el esquema. El script añade ejemplos relacionados de aeropuertos, aviones, vuelos, pasajeros, reservas, billetes, equipajes y tripulación.
 
 Qué hice con la respuesta: La modifiqué
 
 Explica qué cambiaste o por qué la rechazaste:
-La primera comprobación reveló que la tabla vuelos no tiene una restricción de unicidad efectiva en la base existente; añadí una condición NOT EXISTS al script para impedir duplicados.
+Solicité después una entrada de Bitácora que incluyera la pregunta anterior y registré esa pregunta y los resultados de la respuesta previa.
 
 Cómo comprobé que era correcto: casos probados, documentación consultada, etc.
-Ejecuté el script contra BD/aerolinea.db usando SQLite JDBC. En estado limpio insertó 16 filas; al repetirlo insertó 0. Comprobé los registros de ejemplo en las diez tablas implicadas. No pude ejecutar Maven: el wrapper falló al buscar C:\Users\imartrodr\.m2.
+La ejecución del script con SQLite JDBC insertó 16 filas la primera vez y 0 filas al repetirlo; se comprobaron los registros en diez tablas. Maven no se pudo ejecutar: el wrapper falló al buscar C:\Users\imartrodr\.m2.
 
-¿La IA se equivocó o usó algo no permitido? Sí, la primera versión usó INSERT OR IGNORE para vuelos, pero la tabla no tenía una restricción única efectiva; lo detecté repitiendo el script y lo corregí con NOT EXISTS.
+¿La IA se equivocó o usó algo no permitido? Sí, la primera versión del script duplicó vuelos al repetirse porque la tabla existente no tenía una restricción de unicidad efectiva; se corrigió añadiendo NOT EXISTS y después la segunda ejecución insertó 0 filas.
 
-Código afectado: application.properties y BD/datos_ejemplo.sql.
+Código afectado: src/main/resources/application.properties y BD/datos_ejemplo.sql.
+¿Lo marcaste con // IA?: No
+-------------------------------------
+
+Entrada 3
+________________
+Alumno: imartrodr
+Fecha: 03/12/2026
+Herramienta: GitHub Copilot en VS Code
+Forma de uso: Pareja
+Para qué: Ampliar los datos de ejemplo de SQLite para incluir al menos cinco registros por tabla en el archivo SQL externo.
+
+Mi prompt:
+[datos_ejemplo.sql](file:///d%3A/imartrodr/A-DAT/0-ProyectosSpring/AerolineaConjunta/BD/datos_ejemplo.sql) Agrega más ejemplos al archivo sql, mínimo 5 de cada tabla
+
+Qué me respondió (resumen):
+Añadió ejemplos relacionados al script externo para disponer de al menos cinco registros en las diez tablas: aeropuertos, modelos, aviones, vuelos, pasajeros, reservas, billetes, equipajes, tripulantes y asignaciones de tripulación.
+
+Qué hice con la respuesta: La acepté tal cual
+
+Explica qué cambiaste o por qué la rechazaste:
+No realicé cambios posteriores al script generado.
+
+Cómo comprobé que era correcto: casos probados, documentación consultada, etc.
+Ejecuté el script mediante SQLite JDBC dentro de una transacción que revertí al terminar. La primera ejecución insertó 38 filas; la segunda, 0. Consultas confirmaron al menos cinco ejemplos en cada una de las diez tablas. La base de datos quedó sin cambios.
+
+¿La IA se equivocó o usó algo no permitido? No
+
+Código afectado: BD/datos_ejemplo.sql; sin clases ni métodos Java.
 ¿Lo marcaste con // IA?: No
 -------------------------------------
