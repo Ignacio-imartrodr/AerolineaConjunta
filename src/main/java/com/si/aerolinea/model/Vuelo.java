@@ -113,6 +113,38 @@ public class Vuelo {
         this.estado = estado;
     }
 
+    public Avion getAvion() {
+        return avion;
+    }
+
+    public void setAvion(Avion avion) {
+        this.avion = avion;
+    }
+
+    public Aeropuerto getAeropuertoOrigen() {
+        return aeropuertoOrigen;
+    }
+
+    public void setAeropuertoOrigen(Aeropuerto aeropuertoOrigen) {
+        this.aeropuertoOrigen = aeropuertoOrigen;
+    }
+
+    public Aeropuerto getAeropuertoDestino() {
+        return aeropuertoDestino;
+    }
+
+    public void setAeropuertoDestino(Aeropuerto aeropuertoDestino) {
+        this.aeropuertoDestino = aeropuertoDestino;
+    }
+
+    public Set<Tripulante> getTripulantes() {
+        return tripulantes;
+    }
+
+    public void setTripulantes(Set<Tripulante> tripulantes) {
+        this.tripulantes = tripulantes;
+    }
+
     @Override
     public String toString() {
         return "Vuelo [id=" + id + ", codigoVuelo=" + codigoVuelo + ", salidaProgramada=" + salidaProgramada

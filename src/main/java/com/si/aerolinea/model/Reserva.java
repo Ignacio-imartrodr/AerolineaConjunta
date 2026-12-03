@@ -81,6 +81,14 @@ public class Reserva {
         this.importeTotal = importeTotal;
     }
 
+    public Set<Billete> getBilletes() {
+        return billetes;
+    }
+
+    public void setBilletes(Set<Billete> billetes) {
+        this.billetes = billetes;
+    }
+
     @Override
     public String toString() {
         return "Reserva [id=" + id + ", localizador=" + localizador + ", fechaReserva=" + fechaReserva

@@ -10,7 +10,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table (name = "equipajes")
+@Table(name = "equipajes")
 public class Equipaje {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -63,6 +63,14 @@ public class Equipaje {
 
     public void setTipo(TipoEquipaje tipo) {
         this.tipo = tipo;
+    }
+
+    public Billete getBillete() {
+        return billete;
+    }
+
+    public void setBillete(Billete billete) {
+        this.billete = billete;
     }
 
     @Override
