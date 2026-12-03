@@ -38,3 +38,4 @@ src/Sam-webs.txt
 ### BD ###
 BD/aerolinea.db-shm
 BD/aerolinea.db-wal
+BD/aerolinea.db
