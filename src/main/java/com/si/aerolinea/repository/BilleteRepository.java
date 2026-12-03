@@ -9,6 +9,9 @@ import org.springframework.data.repository.query.Param;
 
 import com.si.aerolinea.model.Billete;
 import com.si.aerolinea.model.Vuelo;
+import java.util.Set;
+import com.si.aerolinea.model.Equipaje;
+
 
 public interface BilleteRepository extends JpaRepository<Billete, Long> {
     public default boolean aisgnarAsiento(Billete billete, String asiento) {
@@ -17,8 +20,6 @@ public interface BilleteRepository extends JpaRepository<Billete, Long> {
             return false;
         }
 
-        
-
         List<Billete> billetes = findByAsiento(asiento);
         for (Billete b : billetes) {
             if (b.getAsiento().equalsIgnoreCase(asiento)) {
@@ -26,8 +27,7 @@ public interface BilleteRepository extends JpaRepository<Billete, Long> {
             }
         }
 
-
-
+        
         return false;
     };
     

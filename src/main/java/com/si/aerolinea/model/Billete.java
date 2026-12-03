@@ -1,6 +1,7 @@
 package com.si.aerolinea.model;
 
 import java.math.BigDecimal;
+import java.util.HashSet;
 import java.util.Set;
 
 import jakarta.persistence.CascadeType;
@@ -110,6 +111,41 @@ public class Billete {
 
     public void setEmbarcado(boolean embarcado) {
         this.embarcado = embarcado;
+    }
+
+    public Reserva getReserva() {
+        return reserva;
+    }
+
+    public void setReserva(Reserva reserva) {
+        this.reserva = reserva;
+    }
+
+    public Pasajero getPasajero() {
+        return pasajero;
+    }
+
+    public void setPasajero(Pasajero pasajero) {
+        this.pasajero = pasajero;
+    }
+
+    public Vuelo getVuelo() {
+        return vuelo;
+    }
+
+    public void setVuelo(Vuelo vuelo) {
+        this.vuelo = vuelo;
+    }
+
+    public Set<Equipaje> getEquipajes() {
+        return equipajes;
+    }
+
+    public void setEquipajes(Equipaje... equipajes) {
+        this.equipajes = new HashSet<>();
+        for (Equipaje equipaje : equipajes) {
+            this.equipajes.add(equipaje);
+        }
     }
 
     @Override
