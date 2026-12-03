@@ -11,7 +11,7 @@ import com.si.aerolinea.model.Billete;
 import com.si.aerolinea.model.Vuelo;
 import java.util.Set;
 import com.si.aerolinea.model.Equipaje;
-
+import com.si.aerolinea.model.ModeloAvion;
 
 public interface BilleteRepository extends JpaRepository<Billete, Long> {
     public default boolean aisgnarAsiento(Billete billete, String asiento) {
@@ -27,12 +27,27 @@ public interface BilleteRepository extends JpaRepository<Billete, Long> {
             }
         }
 
-        
-        return false;
+        int letra = 'A' - Character.toUpperCase(asiento.charAt(asiento.length() - 1)); // Asiento por fila
+        int numero = Integer.getInteger(asiento.substring(0, asiento.length() - 1), -1); // Num fila
+
+        if (numero < 1 || letra < 0) {
+            return false;
+        }
+
+        ModeloAvion modelo = billete.getVuelo().getAvion().getModelo();
+
+        modelo.getAsientosPorFila();// ABCD...
+        modelo.getNumFilas();// 1 2 3 4...
+        if (modelo.getNumFilas() < numero) {
+
+        }
+
+        return true;
     };
-    
-	@EntityGraph(attributePaths = { "vuelo.id" })
+
+    @EntityGraph(attributePaths = { "vuelo.id" })
     @Query("SELECT b FROM Billete b WHERE b.vuelo.id = :vuelo_id")
     List<Billete> findByVueloId(@Param("vuelo_id") Long vueloId);
+
     List<Billete> findByAsiento(String asiento);
 }
