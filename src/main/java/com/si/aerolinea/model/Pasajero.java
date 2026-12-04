@@ -100,6 +100,23 @@ public class Pasajero {
     }
 
     @Override
+    public boolean equals(Object objeto) {
+        if (this == objeto) {
+            return true;
+        }
+        if (!(objeto instanceof Pasajero otro)) {
+            return false;
+        }
+        return numPasaporte != null
+                && numPasaporte.equals(otro.numPasaporte);
+    }
+
+    @Override
+    public int hashCode() {
+        return numPasaporte == null ? 0 : numPasaporte.hashCode();
+    }
+
+    @Override
     public String toString() {
         return "Pasajero [id=" + id + ", numPasaporte=" + numPasaporte + ", nombre=" + nombre + ", apellidos="
                 + apellidos + ", nacionalidad=" + nacionalidad + ", fechaNacimiento=" + fechaNacimiento + ", email="

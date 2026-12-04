@@ -50,17 +50,10 @@ public class Reserva {
         }
 
         for (Billete billete : billetes) {
-            if (billete == null) {
-                throw new IllegalArgumentException("El billete no puede ser null");
-            }
-            if (billete.getReserva() != null) {
-                throw new IllegalArgumentException("El billete no puede estar ya reservado");
-            }
-            if (billete.getPrecio() == null) {
-                throw new IllegalArgumentException("El precio del billete no puede ser null");
-            }
+            validarBillete(billete);
         }
         for (Billete billete : billetes) {
+            validarBillete(billete);
             if (this.billetes.add(billete)) {
                 billete.asignarReserva(this);
                 this.importeTotal = this.importeTotal.add(billete.getPrecio());
@@ -101,6 +94,35 @@ public class Reserva {
 
     public Set<Billete> getBilletes() {
         return Collections.unmodifiableSet(billetes);
+    }
+
+    private void validarBillete(Billete billete) {
+        if (billete == null) {
+            throw new IllegalArgumentException("El billete no puede ser null");
+        }
+
+        if (billete.getReserva() != null) {
+            throw new IllegalArgumentException("El billete ya pertenece a otra reserva");
+        }
+
+        if (billete.getPrecio() == null) {
+            throw new IllegalArgumentException("El precio del billete no puede ser null");
+        }
+
+        for (Billete existente : billetes) {
+            if (existente.getPasajero() == billete.getPasajero()
+                    && existente.getVuelo() == billete.getVuelo()) {
+                throw new IllegalArgumentException(
+                        "El pasajero ya tiene un billete en ese vuelo");
+            }
+
+            if (existente.getVuelo() == billete.getVuelo()
+                    && existente.getAsiento() != null
+                    && existente.getAsiento().equals(billete.getAsiento())) {
+                throw new IllegalArgumentException(
+                        "El asiento ya está ocupado en ese vuelo");
+            }
+        }
     }
 
     @Override

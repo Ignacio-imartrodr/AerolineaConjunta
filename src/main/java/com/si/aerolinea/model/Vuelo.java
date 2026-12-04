@@ -59,7 +59,11 @@ public class Vuelo {
     private Set<Tripulante> tripulantes = new HashSet<>();
 
     public Vuelo(String codigoVuelo, LocalDateTime salidaProgramada, LocalDateTime llegadaProgramada, String puertaEmbarque, Avion avion, Aeropuerto aeropuertoOrigen, Aeropuerto aeropuertoDestino) {
-        setCodigoVuelo(codigoVuelo);
+        if (codigoVuelo == null) {
+            throw new IllegalArgumentException("El código del vuelo no puede ser null");
+        }
+
+        this.codigoVuelo = codigoVuelo;
         setSalidaProgramada(salidaProgramada);
         setLlegadaProgramada(llegadaProgramada);
         this.puertaEmbarque = puertaEmbarque;
@@ -78,13 +82,6 @@ public class Vuelo {
 
     public String getCodigoVuelo() {
         return codigoVuelo;
-    }
-
-    public void setCodigoVuelo(String codigoVuelo) {
-        if (codigoVuelo == null) {
-            throw new IllegalArgumentException("El código del vuelo no puede ser null");
-        }
-        this.codigoVuelo = codigoVuelo;
     }
 
     public LocalDateTime getSalidaProgramada() {
@@ -250,6 +247,22 @@ public class Vuelo {
         return (primero.getId() != null && primero.getId().equals(segundo.getId()))
                 || (primero.getCodigoIata() != null
                         && primero.getCodigoIata().equals(segundo.getCodigoIata()));
+    }
+
+    @Override
+    public boolean equals(Object objeto) {
+        if (this == objeto) {
+            return true;
+        }
+        if (!(objeto instanceof Vuelo otro)) {
+            return false;
+        }
+        return codigoVuelo != null && codigoVuelo.equals(otro.codigoVuelo);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(codigoVuelo);
     }
 
     @Override

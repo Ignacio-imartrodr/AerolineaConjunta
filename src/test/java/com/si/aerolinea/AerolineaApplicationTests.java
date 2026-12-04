@@ -39,6 +39,57 @@ class AerolineaApplicationTests {
     }
 
     @Test
+    void relacionTernariaRechazaComponentesNulos() {
+        Pasajero pasajero = crearPasajero();
+        Vuelo vuelo = crearVuelo();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> crearBillete("1A", null, vuelo));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> crearBillete("1A", pasajero, null));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new Reserva(
+                        "ABC123",
+                        LocalDateTime.of(2026, 1, 1, 8, 0),
+                        "contacto@example.com",
+                        (Billete[]) null));
+    }
+
+    @Test
+    void rechazaElMismoAsientoEnDosBilletesDelMismoVuelo() {
+        Vuelo vuelo = crearVuelo();
+        Pasajero pasajeroUno = crearPasajero();
+        Pasajero pasajeroDos = new Pasajero("PAS456", "Luis", "Prueba", "España",
+                LocalDate.of(1992, 2, 2), "luis@example.com");
+
+        Billete billeteUno = crearBillete("1A", pasajeroUno, vuelo);
+        Billete billeteDos = crearBillete("1A", pasajeroDos, vuelo);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new Reserva("ABC123",
+                        LocalDateTime.of(2026, 1, 1, 8, 0),
+                        "contacto@example.com",
+                        billeteUno, billeteDos));
+    }
+
+    @Test
+    void rechazaDosBilletesDelMismoPasajeroEnElMismoVueloAunqueCambieElAsiento() {
+        Vuelo vuelo = crearVuelo();
+        Pasajero pasajero = crearPasajero();
+
+        Billete billeteUno = crearBillete("1A", pasajero, vuelo);
+        Billete billeteDos = crearBillete("1B", pasajero, vuelo);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new Reserva("ABC123",
+                        LocalDateTime.of(2026, 1, 1, 8, 0),
+                        "contacto@example.com",
+                        billeteUno, billeteDos));
+    }
+
+    @Test
     void billeteYReservaRequierenSusRelaciones() {
         Pasajero pasajero = crearPasajero();
         Vuelo vuelo = crearVuelo();
