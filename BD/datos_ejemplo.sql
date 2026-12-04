@@ -1,37 +1,52 @@
-INSERT OR IGNORE INTO aeropuertos (codigolata, nombre, ciudad, pais)
+INSERT OR IGNORE INTO aeropuertos (codigo_iata, nombre, ciudad, pais)
 VALUES ('QAI', 'Aeropuerto Demo Copilot Norte', 'Ciudad Demo Norte', 'España');
 
-INSERT OR IGNORE INTO aeropuertos (codigolata, nombre, ciudad, pais)
+INSERT OR IGNORE INTO aeropuertos (codigo_iata, nombre, ciudad, pais)
 VALUES ('QAJ', 'Aeropuerto Demo Copilot Sur', 'Ciudad Demo Sur', 'España');
 
-INSERT OR IGNORE INTO aeropuertos (codigolata, nombre, ciudad, pais)
+INSERT OR IGNORE INTO aeropuertos (codigo_iata, nombre, ciudad, pais)
 VALUES ('QAK', 'Aeropuerto Demo Copilot Este', 'Ciudad Demo Este', 'España');
 
-INSERT OR IGNORE INTO aeropuertos (codigolata, nombre, ciudad, pais)
+INSERT OR IGNORE INTO aeropuertos (codigo_iata, nombre, ciudad, pais)
 VALUES ('QAL', 'Aeropuerto Demo Copilot Oeste', 'Ciudad Demo Oeste', 'España');
 
-INSERT OR IGNORE INTO aeropuertos (codigolata, nombre, ciudad, pais)
+INSERT OR IGNORE INTO aeropuertos (codigo_iata, nombre, ciudad, pais)
 VALUES ('QAM', 'Aeropuerto Demo Copilot Central', 'Ciudad Demo Central', 'España');
 
 INSERT OR IGNORE INTO modelos_avion
-    (fabricante, nombre, num_filas, asientos_por_fila, autonomia_km)
-VALUES ('Fabricante Demo', 'Modelo Demo Copilot', 30, 6, 6000);
+    (modelo_id, fabricante, nombre, num_filas, asientos_por_fila, autonomia_km)
+SELECT COALESCE(MAX(modelo_id), 0) + 1,
+       'Fabricante Demo', 'Modelo Demo Copilot', 30, 6, 6000
+FROM modelos_avion
+WHERE NOT EXISTS (SELECT 1 FROM modelos_avion WHERE nombre = 'Modelo Demo Copilot');
 
 INSERT OR IGNORE INTO modelos_avion
-    (fabricante, nombre, num_filas, asientos_por_fila, autonomia_km)
-VALUES ('Fabricante Demo', 'Modelo Demo Copilot 2', 28, 6, 5500);
+    (modelo_id, fabricante, nombre, num_filas, asientos_por_fila, autonomia_km)
+SELECT COALESCE(MAX(modelo_id), 0) + 1,
+       'Fabricante Demo', 'Modelo Demo Copilot 2', 28, 6, 5500
+FROM modelos_avion
+WHERE NOT EXISTS (SELECT 1 FROM modelos_avion WHERE nombre = 'Modelo Demo Copilot 2');
 
 INSERT OR IGNORE INTO modelos_avion
-    (fabricante, nombre, num_filas, asientos_por_fila, autonomia_km)
-VALUES ('Fabricante Demo', 'Modelo Demo Copilot 3', 32, 6, 6500);
+    (modelo_id, fabricante, nombre, num_filas, asientos_por_fila, autonomia_km)
+SELECT COALESCE(MAX(modelo_id), 0) + 1,
+       'Fabricante Demo', 'Modelo Demo Copilot 3', 32, 6, 6500
+FROM modelos_avion
+WHERE NOT EXISTS (SELECT 1 FROM modelos_avion WHERE nombre = 'Modelo Demo Copilot 3');
 
 INSERT OR IGNORE INTO modelos_avion
-    (fabricante, nombre, num_filas, asientos_por_fila, autonomia_km)
-VALUES ('Fabricante Demo', 'Modelo Demo Copilot 4', 25, 4, 4800);
+    (modelo_id, fabricante, nombre, num_filas, asientos_por_fila, autonomia_km)
+SELECT COALESCE(MAX(modelo_id), 0) + 1,
+       'Fabricante Demo', 'Modelo Demo Copilot 4', 25, 4, 4800
+FROM modelos_avion
+WHERE NOT EXISTS (SELECT 1 FROM modelos_avion WHERE nombre = 'Modelo Demo Copilot 4');
 
 INSERT OR IGNORE INTO modelos_avion
-    (fabricante, nombre, num_filas, asientos_por_fila, autonomia_km)
-VALUES ('Fabricante Demo', 'Modelo Demo Copilot 5', 35, 6, 7200);
+    (modelo_id, fabricante, nombre, num_filas, asientos_por_fila, autonomia_km)
+SELECT COALESCE(MAX(modelo_id), 0) + 1,
+       'Fabricante Demo', 'Modelo Demo Copilot 5', 35, 6, 7200
+FROM modelos_avion
+WHERE NOT EXISTS (SELECT 1 FROM modelos_avion WHERE nombre = 'Modelo Demo Copilot 5');
 
 INSERT OR IGNORE INTO aviones (matricula, fecha_fabricacion, activo, modelo_id)
 VALUES (
@@ -65,10 +80,10 @@ SELECT
     '2027-01-15 08:00:00',
     '2027-01-15 10:00:00',
     'A12',
-    0,
+    'PROGRAMADO',
     (SELECT id FROM aviones WHERE matricula = 'DEMO-IA01'),
-    (SELECT id FROM aeropuertos WHERE codigolata = 'QAI'),
-    (SELECT id FROM aeropuertos WHERE codigolata = 'QAJ')
+    (SELECT id FROM aeropuertos WHERE codigo_iata = 'QAI'),
+    (SELECT id FROM aeropuertos WHERE codigo_iata = 'QAJ')
 WHERE NOT EXISTS (
     SELECT 1
     FROM vuelos
@@ -78,10 +93,10 @@ WHERE NOT EXISTS (
 INSERT INTO vuelos
     (codigo_vuelo, salida_programada, llegada_programada, puerta_embarque, estado,
      avion_id, origen_id, destino_id)
-SELECT 'IA2002', '2027-01-16 09:00:00', '2027-01-16 11:15:00', 'B04', 0,
+SELECT 'IA2002', '2027-01-16 09:00:00', '2027-01-16 11:15:00', 'B04', 'PROGRAMADO',
        (SELECT id FROM aviones WHERE matricula = 'DEMO-IA02'),
-       (SELECT id FROM aeropuertos WHERE codigolata = 'QAJ'),
-       (SELECT id FROM aeropuertos WHERE codigolata = 'QAK')
+       (SELECT id FROM aeropuertos WHERE codigo_iata = 'QAJ'),
+       (SELECT id FROM aeropuertos WHERE codigo_iata = 'QAK')
 WHERE NOT EXISTS (
     SELECT 1 FROM vuelos
     WHERE codigo_vuelo = 'IA2002' AND salida_programada = '2027-01-16 09:00:00'
@@ -90,10 +105,10 @@ WHERE NOT EXISTS (
 INSERT INTO vuelos
     (codigo_vuelo, salida_programada, llegada_programada, puerta_embarque, estado,
      avion_id, origen_id, destino_id)
-SELECT 'IA2003', '2027-01-17 10:30:00', '2027-01-17 13:00:00', 'C08', 0,
+SELECT 'IA2003', '2027-01-17 10:30:00', '2027-01-17 13:00:00', 'C08', 'PROGRAMADO',
        (SELECT id FROM aviones WHERE matricula = 'DEMO-IA03'),
-       (SELECT id FROM aeropuertos WHERE codigolata = 'QAK'),
-       (SELECT id FROM aeropuertos WHERE codigolata = 'QAL')
+       (SELECT id FROM aeropuertos WHERE codigo_iata = 'QAK'),
+       (SELECT id FROM aeropuertos WHERE codigo_iata = 'QAL')
 WHERE NOT EXISTS (
     SELECT 1 FROM vuelos
     WHERE codigo_vuelo = 'IA2003' AND salida_programada = '2027-01-17 10:30:00'
@@ -102,10 +117,10 @@ WHERE NOT EXISTS (
 INSERT INTO vuelos
     (codigo_vuelo, salida_programada, llegada_programada, puerta_embarque, estado,
      avion_id, origen_id, destino_id)
-SELECT 'IA2004', '2027-01-18 12:00:00', '2027-01-18 14:30:00', 'D02', 0,
+SELECT 'IA2004', '2027-01-18 12:00:00', '2027-01-18 14:30:00', 'D02', 'PROGRAMADO',
        (SELECT id FROM aviones WHERE matricula = 'DEMO-IA04'),
-       (SELECT id FROM aeropuertos WHERE codigolata = 'QAL'),
-       (SELECT id FROM aeropuertos WHERE codigolata = 'QAM')
+       (SELECT id FROM aeropuertos WHERE codigo_iata = 'QAL'),
+       (SELECT id FROM aeropuertos WHERE codigo_iata = 'QAM')
 WHERE NOT EXISTS (
     SELECT 1 FROM vuelos
     WHERE codigo_vuelo = 'IA2004' AND salida_programada = '2027-01-18 12:00:00'
@@ -114,10 +129,10 @@ WHERE NOT EXISTS (
 INSERT INTO vuelos
     (codigo_vuelo, salida_programada, llegada_programada, puerta_embarque, estado,
      avion_id, origen_id, destino_id)
-SELECT 'IA2005', '2027-01-19 14:00:00', '2027-01-19 16:45:00', 'E06', 0,
+SELECT 'IA2005', '2027-01-19 14:00:00', '2027-01-19 16:45:00', 'E06', 'PROGRAMADO',
        (SELECT id FROM aviones WHERE matricula = 'DEMO-IA05'),
-       (SELECT id FROM aeropuertos WHERE codigolata = 'QAM'),
-       (SELECT id FROM aeropuertos WHERE codigolata = 'QAI')
+       (SELECT id FROM aeropuertos WHERE codigo_iata = 'QAM'),
+       (SELECT id FROM aeropuertos WHERE codigo_iata = 'QAI')
 WHERE NOT EXISTS (
     SELECT 1 FROM vuelos
     WHERE codigo_vuelo = 'IA2005' AND salida_programada = '2027-01-19 14:00:00'
@@ -159,19 +174,19 @@ INSERT OR IGNORE INTO reservas (localizador, fecha_reserva, email_contacto, impo
 VALUES ('IADEMO05', '2026-12-02 13:00:00', 'ana.demo@example.com', 310.00);
 
 INSERT OR IGNORE INTO tripulantes (codigo_empleado, nombre, apellidos, puesto)
-VALUES ('DEMO-CM01', 'Carlos', 'Piloto Demo', 0);
+VALUES ('DEMO-CM01', 'Carlos', 'Piloto Demo', 'COMANDANTE');
 
 INSERT OR IGNORE INTO tripulantes (codigo_empleado, nombre, apellidos, puesto)
-VALUES ('DEMO-CP01', 'Marta', 'Copiloto Demo', 1);
+VALUES ('DEMO-CP01', 'Marta', 'Copiloto Demo', 'COPILOTO');
 
 INSERT OR IGNORE INTO tripulantes (codigo_empleado, nombre, apellidos, puesto)
-VALUES ('DEMO-SC01', 'Sofia', 'Sobrecargo Demo', 2);
+VALUES ('DEMO-SC01', 'Sofia', 'Sobrecargo Demo', 'SOBRECARGO');
 
 INSERT OR IGNORE INTO tripulantes (codigo_empleado, nombre, apellidos, puesto)
-VALUES ('DEMO-AU01', 'Pablo', 'Auxiliar Demo', 3);
+VALUES ('DEMO-AU01', 'Pablo', 'Auxiliar Demo', 'AUXILIAR');
 
 INSERT OR IGNORE INTO tripulantes (codigo_empleado, nombre, apellidos, puesto)
-VALUES ('DEMO-AU02', 'Nora', 'Auxiliar Demo', 3);
+VALUES ('DEMO-AU02', 'Nora', 'Auxiliar Demo', 'AUXILIAR');
 
 INSERT OR IGNORE INTO vuelo_tripulacion (vuelo_id, tripulantes_id)
 SELECT v.id, t.id
@@ -218,7 +233,7 @@ WHERE v.codigo_vuelo = 'IA2005' AND v.salida_programada = '2027-01-19 14:00:00';
 INSERT INTO billetes
     (asiento, clase, precio, facturado, embarcado, reserva_id, pasajero_id, vuelo_id)
 SELECT
-    '12A', 0, 250.00, 1, 0, r.id, p.id, v.id
+    '12A', 'TURISTA', 250.00, 1, 0, r.id, p.id, v.id
 FROM reservas r
 JOIN pasajeros p ON p.num_pasaporte = 'DEMOIA001'
 JOIN vuelos v ON v.codigo_vuelo = 'IA2001' AND v.salida_programada = '2027-01-15 08:00:00'
@@ -230,7 +245,7 @@ WHERE r.localizador = 'IADEMO01'
 INSERT INTO billetes
     (asiento, clase, precio, facturado, embarcado, reserva_id, pasajero_id, vuelo_id)
 SELECT
-    '12B', 2, 350.00, 1, 0, r.id, p.id, v.id
+    '12B', 'BUSINESS', 350.00, 1, 0, r.id, p.id, v.id
 FROM reservas r
 JOIN pasajeros p ON p.num_pasaporte = 'DEMOIA002'
 JOIN vuelos v ON v.codigo_vuelo = 'IA2001' AND v.salida_programada = '2027-01-15 08:00:00'
@@ -241,7 +256,7 @@ WHERE r.localizador = 'IADEMO01'
 
 INSERT INTO billetes
     (asiento, clase, precio, facturado, embarcado, reserva_id, pasajero_id, vuelo_id)
-SELECT '14A', 0, 275.00, 1, 0, r.id, p.id, v.id
+SELECT '14A', 'TURISTA', 275.00, 1, 0, r.id, p.id, v.id
 FROM reservas r
 JOIN pasajeros p ON p.num_pasaporte = 'DEMOIA003'
 JOIN vuelos v ON v.codigo_vuelo = 'IA2002' AND v.salida_programada = '2027-01-16 09:00:00'
@@ -252,7 +267,7 @@ WHERE r.localizador = 'IADEMO02'
 
 INSERT INTO billetes
     (asiento, clase, precio, facturado, embarcado, reserva_id, pasajero_id, vuelo_id)
-SELECT '15C', 1, 320.00, 1, 0, r.id, p.id, v.id
+SELECT '15C', 'PREMIUM', 320.00, 1, 0, r.id, p.id, v.id
 FROM reservas r
 JOIN pasajeros p ON p.num_pasaporte = 'DEMOIA004'
 JOIN vuelos v ON v.codigo_vuelo = 'IA2003' AND v.salida_programada = '2027-01-17 10:30:00'
@@ -263,7 +278,7 @@ WHERE r.localizador = 'IADEMO03'
 
 INSERT INTO billetes
     (asiento, clase, precio, facturado, embarcado, reserva_id, pasajero_id, vuelo_id)
-SELECT '08D', 0, 290.00, 1, 0, r.id, p.id, v.id
+SELECT '08D', 'TURISTA', 290.00, 1, 0, r.id, p.id, v.id
 FROM reservas r
 JOIN pasajeros p ON p.num_pasaporte = 'DEMOIA005'
 JOIN vuelos v ON v.codigo_vuelo = 'IA2004' AND v.salida_programada = '2027-01-18 12:00:00'
@@ -274,7 +289,7 @@ WHERE r.localizador = 'IADEMO04'
 
 INSERT INTO billetes
     (asiento, clase, precio, facturado, embarcado, reserva_id, pasajero_id, vuelo_id)
-SELECT '09F', 2, 310.00, 1, 0, r.id, p.id, v.id
+SELECT '09F', 'BUSINESS', 310.00, 1, 0, r.id, p.id, v.id
 FROM reservas r
 JOIN pasajeros p ON p.num_pasaporte = 'DEMOIA001'
 JOIN vuelos v ON v.codigo_vuelo = 'IA2005' AND v.salida_programada = '2027-01-19 14:00:00'
@@ -284,7 +299,7 @@ WHERE r.localizador = 'IADEMO05'
   );
 
 INSERT OR IGNORE INTO equipajes (etiqueta, peso_kg, tipo, billete_id)
-SELECT 'DEMO-IA-BAG01', 8.5, 0, b.id
+SELECT 'DEMO-IA-BAG01', 8.5, 'CABINA', b.id
 FROM billetes b
 JOIN pasajeros p ON p.id = b.pasajero_id
 WHERE p.num_pasaporte = 'DEMOIA001'
@@ -294,7 +309,7 @@ WHERE p.num_pasaporte = 'DEMOIA001'
   );
 
 INSERT OR IGNORE INTO equipajes (etiqueta, peso_kg, tipo, billete_id)
-SELECT 'DEMO-IA-BAG03', 12.0, 1, b.id
+SELECT 'DEMO-IA-BAG03', 12.0, 'BODEGA', b.id
 FROM billetes b
 JOIN pasajeros p ON p.id = b.pasajero_id
 WHERE p.num_pasaporte = 'DEMOIA003'
@@ -304,7 +319,7 @@ WHERE p.num_pasaporte = 'DEMOIA003'
   );
 
 INSERT OR IGNORE INTO equipajes (etiqueta, peso_kg, tipo, billete_id)
-SELECT 'DEMO-IA-BAG04', 7.0, 0, b.id
+SELECT 'DEMO-IA-BAG04', 7.0, 'CABINA', b.id
 FROM billetes b
 JOIN pasajeros p ON p.id = b.pasajero_id
 WHERE p.num_pasaporte = 'DEMOIA004'
@@ -314,7 +329,7 @@ WHERE p.num_pasaporte = 'DEMOIA004'
   );
 
 INSERT OR IGNORE INTO equipajes (etiqueta, peso_kg, tipo, billete_id)
-SELECT 'DEMO-IA-BAG05', 18.0, 1, b.id
+SELECT 'DEMO-IA-BAG05', 18.0, 'BODEGA', b.id
 FROM billetes b
 JOIN pasajeros p ON p.id = b.pasajero_id
 WHERE p.num_pasaporte = 'DEMOIA005'
@@ -324,7 +339,7 @@ WHERE p.num_pasaporte = 'DEMOIA005'
   );
 
 INSERT OR IGNORE INTO equipajes (etiqueta, peso_kg, tipo, billete_id)
-SELECT 'DEMO-IA-BAG06', 9.0, 0, b.id
+SELECT 'DEMO-IA-BAG06', 9.0, 'CABINA', b.id
 FROM billetes b
 JOIN pasajeros p ON p.id = b.pasajero_id
 WHERE p.num_pasaporte = 'DEMOIA001'
@@ -334,7 +349,7 @@ WHERE p.num_pasaporte = 'DEMOIA001'
   );
 
 INSERT OR IGNORE INTO equipajes (etiqueta, peso_kg, tipo, billete_id)
-SELECT 'DEMO-IA-BAG02', 20.0, 1, b.id
+SELECT 'DEMO-IA-BAG02', 20.0, 'BODEGA', b.id
 FROM billetes b
 JOIN pasajeros p ON p.id = b.pasajero_id
 WHERE p.num_pasaporte = 'DEMOIA002'

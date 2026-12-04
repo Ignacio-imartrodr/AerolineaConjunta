@@ -1,0 +1,7 @@
+Entrada 9 — 04/12/2026
+
+Prompt literal recibido en esta petición:
+Arregla los ejemplos de [datos_ejemplo.sql](file:///d%3A/imartrodr/A-DAT/0-ProyectosSpring/AerolineaConjunta/BD/datos_ejemplo.sql) para los cambios que hubo de las entidades
+
+Respuesta literal IA:
+Arreglé BD/datos_ejemplo.sql para adaptar los ejemplos a las entidades JPA actuales: sustituí los valores ordinales de los enum por sus nombres persistidos con EnumType.STRING, cambié codigolata por codigo_iata y añadí generación robusta de modelo_id para que los aviones puedan relacionarse con sus modelos.

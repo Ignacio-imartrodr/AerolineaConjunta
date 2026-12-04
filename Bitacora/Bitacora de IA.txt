@@ -234,3 +234,34 @@ Código afectado:
 
 ¿Lo marcaste con // IA?: No
 -------------------------------------
+
+Entrada 9
+________________
+Alumno: imartrodr
+Fecha: 04/12/2026
+Herramienta: GitHub Copilot en VS Code
+Forma de uso: Pareja
+Para qué: Actualizar el archivo SQL de datos de ejemplo para que coincida con los cambios de las entidades JPA.
+
+Mi prompt:
+Arregla los ejemplos de [datos_ejemplo.sql](file:///d%3A/imartrodr/A-DAT/0-ProyectosSpring/AerolineaConjunta/BD/datos_ejemplo.sql) para los cambios que hubo de las entidades
+
+Qué me respondió (resumen):
+Adaptó las inserciones a los enum persistidos como texto, corrigió la columna IATA según el esquema generado y hizo que los modelos obtuvieran modelo_id antes de insertar aviones relacionados.
+
+Qué hice con la respuesta: La acepté tal cual
+
+Explica qué cambiaste o por qué la rechazaste:
+No hice cambios posteriores a los ajustes realizados.
+
+Cómo comprobé que era correcto: casos probados, documentación consultada, etc.
+Ejecuté `.\mvnw.cmd -q test`: el suite completo terminó con código de salida 0. También cargué BD/datos_ejemplo.sql sobre una base SQLite temporal con Hibernate creando el esquema y una prueba de repositorio: terminó con código de salida 0, sin insertar registros en la base real. El intento posterior de repetir la carga con ddl-auto=update encontró un NoSuchElementException preexistente al reconstruir Hibernate sobre el esquema temporal; no lo utilicé como validación de idempotencia del script. `git diff --check` no encontró incidencias.
+
+¿La IA se equivocó o usó algo no permitido?
+No
+
+Código afectado:
+`BD/datos_ejemplo.sql`: valores enum y columna IATA; generación de modelo_id en inserciones de modelos. `Bitacora/conversaciones/conversacion_9.txt` y `Bitacora/Bitacora de IA.txt`.
+
+¿Lo marcaste con // IA?: No
+-------------------------------------
