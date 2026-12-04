@@ -1,0 +1,17 @@
+Entrada 7 — 04/12/2026
+
+Prompt literal recibido en esta petición:
+Tengo que explicar el funcionamiento de las UniqueConstraint y la relacion ternaria, crea ejemplos y tests que me ayuden a hacerlo y dame una breve explicación
+
+Respuesta literal IA:
+Implementé los ejemplos y corregí la aplicación para que SQLite aplique las reglas:
+
+- [BilleteUniqueConstraintsTests.java](</C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/src/test/java/com/si/aerolinea/BilleteUniqueConstraintsTests.java>) contiene cuatro casos de integración sobre SQLite: rechaza repetir asiento dentro de un vuelo; rechaza repetir pasajero dentro de un vuelo aunque cambie el asiento; permite el mismo asiento en otro vuelo; permite varios asientos `NULL` en el mismo vuelo.
+- [schema.sql](</C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/src/main/resources/schema.sql>) crea los dos índices únicos después del DDL de Hibernate. La clase [Billete.java](</C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/src/main/java/com/si/aerolinea/model/Billete.java>) conserva las anotaciones `@UniqueConstraint`; la prueba de integración detectó que el DDL generado para SQLite no las materializaba, así que los índices SQL hacen cumplir realmente esas reglas.
+- La configuración de test en [application.properties](</C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/src/test/resources/application.properties>) usa la base aislada `target/aerolinea-test.db` y no carga el SQL de datos de ejemplo.
+
+Explicación breve: `Billete` es la entidad de asociación ternaria entre `Reserva`, `Pasajero` y `Vuelo`, mediante tres relaciones `@ManyToOne`. La unicidad `(vuelo_id, asiento)` evita asignar el mismo asiento dos veces en un vuelo; `(vuelo_id, pasajero_id)` evita que un pasajero tenga dos billetes para el mismo vuelo. SQLite permite varias filas con asiento `NULL` en un índice único.
+
+Verificación: `.\mvnw.cmd -q '-Dtest=BilleteUniqueConstraintsTests' test` pasó 4 pruebas; `.\mvnw.cmd test` pasó las 20 pruebas de la suite; `git diff --check` no detectó incidencias. Las pruebas usaron únicamente `target/aerolinea-test.db`; no se accedió a la base real.
+
+Aviso: si la base existente ya contiene duplicados incompatibles, SQLite no podrá crear los índices y el inicio de la aplicación fallará hasta resolver esos registros.

@@ -171,3 +171,36 @@ Código afectado:
 
 ¿Lo marcaste con // IA?: Sí. Añadí el comentario `// IA` en `ReservaRepository.java` y `VueloRepository.java`.
 -------------------------------------
+
+Entrada 7
+________________
+Alumno: imartrodr
+Fecha: 04/12/2026
+Herramienta: GitHub Copilot en VS Code
+Forma de uso: Probador
+Para qué: Explicar las reglas únicas de Billete y su relación ternaria con ejemplos y pruebas sobre SQLite.
+
+Mi prompt:
+Tengo que explicar el funcionamiento de las UniqueConstraint y la relacion ternaria, crea ejemplos y tests que me ayuden a hacerlo y dame una breve explicación
+
+Qué me respondió:
+Creó cuatro pruebas de integración que verifican duplicados rechazados y casos permitidos para asiento y pasajero por vuelo. Al ejecutarlas detectó que Hibernate no materializaba las restricciones `@UniqueConstraint` en el DDL de SQLite; se añadieron índices únicos SQL para hacer cumplir ambas reglas. Explicó además la función ternaria de Billete.
+
+Qué hice con la respuesta: La acepté tal cual
+
+Explica qué cambiaste o por qué la rechazaste:
+Acepté la decisión de corregir el esquema SQLite para que las reglas se apliquen realmente.
+
+Cómo comprobé que era correcto:
+`.\mvnw.cmd -q '-Dtest=BilleteUniqueConstraintsTests' test`: 4 pruebas, 0 fallos y 0 errores. `.\mvnw.cmd test`: 20 pruebas, 0 fallos y 0 errores. `git diff --check`: sin incidencias. Las pruebas usaron `target/aerolinea-test.db`; no se accedió a la base real.
+
+¿La IA se equivocó o usó algo no permitido?
+Sí. Las primeras pruebas mostraron que las restricciones únicas no se estaban aplicando en SQLite. El primer intento con índices JPA tampoco los generó; se verificó mediante el DDL de Hibernate y se revirtió. La inicialización inicial del script de esquema en test ocurrió antes de crear las tablas; el error se detectó en la prueba de arranque y se corrigió configurando la inicialización diferida también en test.
+
+Código afectado:
+`src/main/resources/schema.sql`: índices únicos para `billetes(vuelo_id, asiento)` y `billetes(vuelo_id, pasajero_id)`.
+`src/test/java/com/si/aerolinea/BilleteUniqueConstraintsTests.java`: cuatro pruebas de integración y sus fixtures.
+`src/test/resources/application.properties` y `src/test/resources/test-data.sql`: inicialización de esquema diferida y aislamiento de los datos de ejemplo.
+También se actualizó esta Bitácora y `Bitacora/conversaciones/conversacion_7.txt`.
+¿Lo marcaste con // IA?: No
+-------------------------------------
