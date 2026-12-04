@@ -1,0 +1,14 @@
+Entrada 6 — 04/12/2026
+
+Prompt literal recibido en esta petición:
+Crea puebas unitarias para los service y repository en una base SQLite temporal y ejecuta las pruebas
+
+Respuesta literal IA:
+Añadí pruebas unitarias para los servicios y pruebas de integración para los tres repositorios activos.
+
+- La configuración en [application.properties](</C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/src/test/resources/application.properties>) usa `target/aerolinea-test.db`, `create-drop` y desactiva el SQL de ejemplo.
+- Las pruebas de [BilleteServiceTests.java](</C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/src/test/java/com/si/aerolinea/BilleteServiceTests.java>), [PasajeroServiceTests.java](</C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/src/test/java/com/si/aerolinea/PasajeroServiceTests.java>) y [VueloServiceTests.java](</C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/src/test/java/com/si/aerolinea/VueloServiceTests.java>) cubren las reglas de servicio. [BilleteRepositoryTests.java](</C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/src/test/java/com/si/aerolinea/BilleteRepositoryTests.java>), [VueloRepositoryTests.java](</C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/src/test/java/com/si/aerolinea/VueloRepositoryTests.java>) y [ReservaRepositoryTests.java](</C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/src/test/java/com/si/aerolinea/ReservaRepositoryTests.java>) prueban las consultas de repositorio; esta última también pasa por el servicio de reservas. [VueloTests.java](</C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/src/test/java/com/si/aerolinea/VueloTests.java>) verifica las reglas de tripulación.
+- La integración reveló que JPA almacena las fechas SQLite como epoch en milisegundos, mientras que el SQL de ejemplo las inserta como texto. Ajusté la consulta de escalas en [ReservaRepository.java](</C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/src/main/java/com/si/aerolinea/repository/ReservaRepository.java>) para normalizar ambos formatos y aplicar el límite de menos de 24 horas.
+- **Verificación:** `.\mvnw.cmd test` ejecutó 16 pruebas con 0 fallos y 0 errores. `git diff --check` y `git diff --cached --check` terminaron sin incidencias. La base temporal se eliminó al terminar; `BD/aerolinea.db` no estaba presente y no se accedió a ella.
+
+Registré la Entrada 6 en [Bitacora de IA.txt](</C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/Bitacora/Bitacora de IA.txt>) y [conversacion_6.txt](</C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/Bitacora/conversaciones/conversacion_6.txt>).

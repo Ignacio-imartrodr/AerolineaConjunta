@@ -11,7 +11,7 @@ import org.springframework.data.repository.query.Param;
 import com.si.aerolinea.model.Vuelo;
 
 public interface VueloRepository extends JpaRepository<Vuelo, Long> {
-
+    // IA
     @EntityGraph(attributePaths = { "aeropuertoOrigen", "aeropuertoDestino" })
     @Query("""
         SELECT v FROM Vuelo v

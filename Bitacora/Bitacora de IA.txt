@@ -140,3 +140,34 @@ Se revisaron README.md, aerolinea.puml y las clases Java principales de modelo, 
 Código afectado: Ninguno.
 ¿Lo marcaste con // IA?: No
 -------------------------------------
+
+Entrada 6
+________________
+Alumno: imartrodr
+Fecha: 04/12/2026
+Herramienta: GitHub Copilot en VS Code
+Forma de uso: Probador
+Para qué: Crear pruebas unitarias y de integración para los servicios y repositorios activos, aislando SQLite y verificando los requisitos funcionales.
+
+Mi prompt:
+Crea puebas unitarias para los service y repository en una base SQLite temporal y ejecuta las pruebas
+
+Qué me respondió:
+Añadió pruebas para los servicios y repositorios. Detectó que las fechas de SQLite tienen dos representaciones y corrigió la consulta de escalas para soportar ambas.
+
+Qué hice con la respuesta: La acepté tal cual.
+
+Explica qué cambiaste o por qué la rechazaste:
+Nada.
+
+Cómo comprobé que era correcto:
+Ejecuté `.\mvnw.cmd test`: 16 pruebas, 0 fallos y 0 errores. La configuración de test usó `target/aerolinea-test.db`, con `ddl-auto=create-drop` e inicialización SQL desactivada. La base temporal se eliminó al terminar. `git diff --check` y `git diff --cached --check` no detectaron incidencias. `BD/aerolinea.db` no estaba presente y no se accedió a ella.
+
+¿La IA se equivocó o usó algo no permitido?
+Sí. La consulta JPQL previa con `julianday` no validaba en Hibernate porque la función quedaba tipada como `Object`; el primer ajuste tampoco devolvía resultados, pues las fechas JPA se almacenan como milisegundos y las del SQL de ejemplo como texto. Las pruebas de integración detectaron ambos problemas y la consulta se sustituyó por SQL nativo que normaliza los dos formatos.
+
+Código afectado:
+`src/main/java/com/si/aerolinea/repository/ReservaRepository.java`, consulta de escalas. Pruebas: `src/test/java/com/si/aerolinea/BilleteServiceTests.java`, `PasajeroServiceTests.java`, `VueloServiceTests.java`, `BilleteRepositoryTests.java`, `VueloRepositoryTests.java`, `ReservaRepositoryTests.java` y `VueloTests.java`. Configuración: `src/test/resources/application.properties`.
+
+¿Lo marcaste con // IA?: Sí. Añadí el comentario `// IA` en `ReservaRepository.java` y `VueloRepository.java`.
+-------------------------------------
