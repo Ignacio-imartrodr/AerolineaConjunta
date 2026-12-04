@@ -1,0 +1,14 @@
+Entrada 8 — 04/12/2026
+
+Prompt literal recibido en esta petición:
+Acabamos de empezar con Spring boot y los test que generó la IA son bastante complejos. Puedes simplificarlos o crear unos nuevos mas básicos  en [AerolineaApplicationTests.java](file:///d%3A/imartrodr/A-DAT/0-ProyectosSpring/AerolineaConjunta/src/test/java/com/si/aerolinea/AerolineaApplicationTests.java) que prueben los casos liimite de la relación ternaria y lo requerido de [README.md](file:///d%3A/imartrodr/A-DAT/0-ProyectosSpring/AerolineaConjunta/10-aerolinea/README.md) ?
+
+Respuesta literal IA:
+Actualicé [AerolineaApplicationTests.java](/D:/imartrodr/A-DAT/0-ProyectosSpring/AerolineaConjunta/src/test/java/com/si/aerolinea/AerolineaApplicationTests.java) con cuatro pruebas unitarias JUnit, sin cargar Spring:
+
+- Comprueban que Billete relaciona Reserva, Pasajero y Vuelo, y que la reserva calcula el importe.
+- Verifican que sus relaciones obligatorias no sean nulas y que un billete no pueda pertenecer a dos reservas.
+- Prueban el asiento nulo, la normalización, los extremos válidos y los asientos fuera de la cabina.
+- Rechazan el mismo aeropuerto como origen y destino, y aceptan aeropuertos distintos.
+
+Se mantienen las pruebas SQLite de [BilleteUniqueConstraintsTests.java](/D:/imartrodr/A-DAT/0-ProyectosSpring/AerolineaConjunta/src/test/java/com/si/aerolinea/BilleteUniqueConstraintsTests.java), porque las restricciones únicas se deben comprobar contra la base de datos. `.\mvnw.cmd test` pasó 23 pruebas, con 0 fallos y 0 errores. `git diff --check` terminó sin incidencias.

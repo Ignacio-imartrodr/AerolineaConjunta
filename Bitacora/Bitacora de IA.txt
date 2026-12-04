@@ -53,6 +53,7 @@ La ejecución del script con SQLite JDBC insertó 16 filas la primera vez y 0 fi
 ¿La IA se equivocó o usó algo no permitido? Sí, la primera versión del script duplicó vuelos al repetirse porque la tabla existente no tenía una restricción de unicidad efectiva; se corrigió añadiendo NOT EXISTS y después la segunda ejecución insertó 0 filas.
 
 Código afectado: src/main/resources/application.properties y BD/datos_ejemplo.sql.
+
 ¿Lo marcaste con // IA?: No
 -------------------------------------
 
@@ -201,6 +202,35 @@ Código afectado:
 `src/main/resources/schema.sql`: índices únicos para `billetes(vuelo_id, asiento)` y `billetes(vuelo_id, pasajero_id)`.
 `src/test/java/com/si/aerolinea/BilleteUniqueConstraintsTests.java`: cuatro pruebas de integración y sus fixtures.
 `src/test/resources/application.properties` y `src/test/resources/test-data.sql`: inicialización de esquema diferida y aislamiento de los datos de ejemplo.
-También se actualizó esta Bitácora y `Bitacora/conversaciones/conversacion_7.txt`.
+
+¿Lo marcaste con // IA?: No
+-------------------------------------
+
+Entrada 8
+________________
+Alumno: imartrodr
+Fecha: 04/12/2026
+Herramienta: GitHub Copilot en VS Code
+Forma de uso: Probador
+Para qué: Sustituir el test de contexto vacío por pruebas sencillas de los límites de la relación ternaria y de requisitos relacionados del README.
+
+Mi prompt:
+Acabamos de empezar con Spring boot y los test que generó la IA son bastante complejos. Puedes simplificarlos o crear unos nuevos mas básicos en [AerolineaApplicationTests.java](file:///d%3A/imartrodr/A-DAT/0-ProyectosSpring/AerolineaConjunta/src/test/java/com/si/aerolinea/AerolineaApplicationTests.java) que prueben los casos limite de la relación ternaria y lo requerido de [README.md](file:///d%3A/imartrodr/A-DAT/0-ProyectosSpring/AerolineaConjunta/10-aerolinea/README.md) ?
+
+Qué me respondió (resumen):
+Reemplazó el test que solo cargaba el contexto Spring por cuatro pruebas JUnit sencillas para las relaciones de Billete y Reserva, los límites del asiento y el aeropuerto de origen y destino. Conservó las pruebas de restricciones únicas que requieren SQLite.
+
+Qué hice con la respuesta: La acepté tal cual
+Explica qué cambiaste o por qué la rechazaste:
+No cambié nada.
+
+Cómo comprobé que era correcto:
+`.\mvnw.cmd -q -Dtest=AerolineaApplicationTests test`: 4 pruebas, 0 fallos y 0 errores. `.\mvnw.cmd test`: 23 pruebas, 0 fallos y 0 errores. `git diff --check`: sin incidencias. Las restricciones únicas de billete también se ejecutaron en las cuatro pruebas de `BilleteUniqueConstraintsTests`.
+
+¿La IA se equivocó o usó algo no permitido? No
+
+Código afectado:
+`src/test/java/com/si/aerolinea/AerolineaApplicationTests.java`: reemplazó `contextLoads()` por pruebas sobre relaciones obligatorias del billete, asignación única a una reserva, asiento nulo y límites de cabina, y aeropuertos de origen y destino distintos.
+
 ¿Lo marcaste con // IA?: No
 -------------------------------------
