@@ -15,7 +15,7 @@ public class Aeropuerto {
     private Long id;
 
     @Column(unique = true, nullable = false, length = 3)
-    private String codigolata;
+    private String codigoIata;
 
     @Column(nullable = false)
     private String nombre;
@@ -26,11 +26,11 @@ public class Aeropuerto {
     @Column(nullable = false)
     private String pais;
 
-    public Aeropuerto(String codigolata, String nombre, String ciudad, String pais) {
-        this.codigolata = codigolata;
-        this.nombre = nombre;
-        this.ciudad = ciudad;
-        this.pais = pais;
+    public Aeropuerto(String codigoIata, String nombre, String ciudad, String pais) {
+        setCodigoIata(codigoIata);
+        setNombre(nombre);
+        setCiudad(ciudad);
+        setPais(pais);
     }
 
     public Aeropuerto() {
@@ -40,19 +40,21 @@ public class Aeropuerto {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public String getCodigoIata() {
+        return codigoIata;
     }
 
-    public String getCodigolata() {
-        return codigolata;
-    }
-
-    public void setCodigolata(String codigolata) {
-        if (codigolata == null) {
-            throw new IllegalArgumentException("El codigolata no puede ser null");
+    public void setCodigoIata(String codigoIata) {
+        if (codigoIata == null) {
+            throw new IllegalArgumentException("El código IATA no puede ser null");
         }
-        this.codigolata = codigolata.trim().toUpperCase();
+
+        codigoIata = codigoIata.trim().toUpperCase();
+        if (!codigoIata.matches("[A-Z]{3}")) {
+            throw new IllegalArgumentException("El código IATA debe tener tres letras");
+        }
+
+        this.codigoIata = codigoIata;
     }
 
     public String getNombre() {
@@ -60,6 +62,9 @@ public class Aeropuerto {
     }
 
     public void setNombre(String nombre) {
+        if (nombre == null) {
+            throw new IllegalArgumentException("El nombre no puede ser null");
+        }
         this.nombre = nombre;
     }
 
@@ -68,7 +73,10 @@ public class Aeropuerto {
     }
 
     public void setCiudad(String ciudad) {
-        this.ciudad = ciudad;
+        if (ciudad == null) {
+            throw new IllegalArgumentException("La ciudad no puede ser null");
+        }
+        this.ciudad = ciudad.toUpperCase();
     }
 
     public String getPais() {
@@ -76,12 +84,15 @@ public class Aeropuerto {
     }
 
     public void setPais(String pais) {
+        if (pais == null) {
+            throw new IllegalArgumentException("El país no puede ser null");
+        }
         this.pais = pais;
     }
 
     @Override
     public String toString() {
-        return "Aeropuesto [id=" + id + ", codigolata=" + codigolata + ", nombre=" + nombre + ", ciudad=" + ciudad
+        return "Aeropuesto [id=" + id + ", codigolata=" + codigoIata + ", nombre=" + nombre + ", ciudad=" + ciudad
                 + ", pais=" + pais + "]";
     }
 

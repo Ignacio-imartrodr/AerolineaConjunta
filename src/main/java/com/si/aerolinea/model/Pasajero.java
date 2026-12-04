@@ -15,12 +15,23 @@ public class Pasajero {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(unique = true)
+    
+    @Column(unique = true, nullable = false)
     private String numPasaporte;
+
+    @Column(nullable = false)
     private String nombre;
+
+    @Column(nullable = false)
     private String apellidos;
+
+    @Column(nullable = false)
     private String nacionalidad;
+
+    @Column(nullable = false)
     private LocalDate fechaNacimiento;
+
+    @Column(nullable = true)
     private String email;
 
     public Pasajero(String numPasaporte, String nombre, String apellidos, String nacionalidad,
@@ -38,10 +49,6 @@ public class Pasajero {
 
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getNumPasaporte() {

@@ -1,10 +1,12 @@
 Entrada 3 — 03/12/2026
 
-Prompt literal recibido:
+Prompt literal recibido en esta petición:
 [datos_ejemplo.sql](file:///d%3A/imartrodr/A-DAT/0-ProyectosSpring/AerolineaConjunta/BD/datos_ejemplo.sql) Agrega más ejemplos al archivo sql, mínimo 5 de cada tabla
 
-Resultado:
+Respuesta literal IA:
+[No se conserva la respuesta exacta original. Solo se conservaron el siguiente resumen y esta comprobación:]
+
 Se ampliaron los datos del script externo para incluir al menos cinco ejemplos en cada una de las diez tablas, manteniendo las relaciones y la ejecución idempotente.
 
-Comprobación:
+Comprobación histórica:
 El script se ejecutó con SQLite JDBC en una transacción reversible: insertó 38 filas la primera vez y 0 la segunda. Se consultaron las diez tablas y todas alcanzaron al menos cinco registros de ejemplo. La transacción se revirtió y la base de datos quedó sin cambios.

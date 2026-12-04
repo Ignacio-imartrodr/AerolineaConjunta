@@ -1,12 +1,15 @@
 package com.si.aerolinea.model;
 
 import java.math.BigDecimal;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -17,7 +20,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
 @Entity
-@Table(name = "billetes", uniqueConstraints = { @UniqueConstraint(columnNames = { "vuelo_id, asiento" }),
+@Table(name = "billetes", uniqueConstraints = { @UniqueConstraint(columnNames = { "vuelo_id", "asiento" }),
         @UniqueConstraint(columnNames = { "vuelo_id", "pasajero_id" }) })
 public class Billete {
     @Id
@@ -27,6 +30,7 @@ public class Billete {
     @Column(nullable = true)
     private String asiento;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private ClaseBillete clase;
 
@@ -39,7 +43,7 @@ public class Billete {
     @Column(nullable = false)
     private boolean embarcado;
 
-    @ManyToOne
+    @ManyToOne(optional = false)
     @JoinColumn(name = "reserva_id", nullable = false)
     private Reserva reserva;
 
@@ -52,10 +56,28 @@ public class Billete {
     private Vuelo vuelo;
 
     @OneToMany(mappedBy = "billete", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Equipaje> equipajes;
+    private Set<Equipaje> equipajes = new HashSet<>();
 
-    public Billete(String asiento, ClaseBillete clase, BigDecimal precio, boolean facturado, boolean embarcado) {
-        this.asiento = asiento;
+    public Billete(String asiento, ClaseBillete clase, BigDecimal precio, boolean facturado, boolean embarcado, Pasajero pasajero, Vuelo vuelo){
+        if (precio == null) {
+            throw new IllegalArgumentException("El precio no puede ser null");
+        }
+        if (clase == null) {
+            throw new IllegalArgumentException("La clase no puede ser null");
+        }
+        if (pasajero == null) {
+            throw new IllegalArgumentException("El pasajero no puede ser null");
+        }
+        if (vuelo == null) {
+            throw new IllegalArgumentException("El vuelo no puede ser null");
+        }
+        this.pasajero = pasajero;
+        this.vuelo = vuelo;
+        if (asiento == null) {
+            this.asiento = null;
+        } else {
+            setAsiento(asiento);
+        }
         this.clase = clase;
         this.precio = precio;
         this.facturado = facturado;
@@ -69,15 +91,55 @@ public class Billete {
         return id;
     }
 
-    public void setId(long id) {
-        this.id = id;
-    }
-
     public String getAsiento() {
         return asiento;
     }
 
+    public static String normalizarAsiento(String asiento) {
+        if (asiento == null) {
+            throw new IllegalArgumentException("El asiento no puede ser null");
+        }
+
+        asiento = asiento.trim().toUpperCase();
+
+        if (!asiento.matches("[0-9]+[A-F]")) {
+            throw new IllegalArgumentException("Formato de asiento no válido");
+        }
+
+        int fila;
+        try {
+            fila = Integer.valueOf(asiento.substring(0, asiento.length() - 1)); // Núm fila
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("formato de asiento no valido");
+        }
+
+        if (fila < 1) {
+            throw new IllegalArgumentException("formato de asiento no valido");
+        }
+
+        return fila + asiento.substring(asiento.length() - 1);
+    }
+
     public void setAsiento(String asiento) {
+        asiento = normalizarAsiento(asiento);
+
+        if (vuelo == null || vuelo.getAvion() == null
+                || vuelo.getAvion().getModelo() == null) {
+            throw new IllegalArgumentException(
+                    "El vuelo debe tener avión y modelo para validar el asiento");
+        }
+
+        int fila = Integer.valueOf(asiento.substring(0, asiento.length() - 1));
+        int letra = asiento.charAt(asiento.length() - 1) - 'A' + 1; // Asiento por fila
+
+        ModeloAvion modelo = vuelo.getAvion().getModelo();
+        Integer filas = modelo.getNumFilas();
+        Integer asientosPorFila = modelo.getAsientosPorFila();
+
+        if (letra > 6 || filas == null || asientosPorFila == null || fila > filas || letra > asientosPorFila) {
+            throw new IllegalArgumentException("El asiento no existe en el avión");
+        }
+
         this.asiento = asiento;
     }
 
@@ -85,16 +147,8 @@ public class Billete {
         return clase;
     }
 
-    public void setClase(ClaseBillete clase) {
-        this.clase = clase;
-    }
-
     public BigDecimal getPrecio() {
         return precio;
-    }
-
-    public void setPrecio(BigDecimal precio) {
-        this.precio = precio;
     }
 
     public boolean isFacturado() {
@@ -117,7 +171,14 @@ public class Billete {
         return reserva;
     }
 
-    public void setReserva(Reserva reserva) {
+    protected void asignarReserva(Reserva reserva) {
+        if (reserva == null) {
+            throw new IllegalArgumentException("La reserva no puede ser null");
+        }
+        if (this.reserva != null) {
+            throw new IllegalStateException("El billete ya pertenece a una reserva");
+        }
+
         this.reserva = reserva;
     }
 
@@ -125,26 +186,32 @@ public class Billete {
         return pasajero;
     }
 
-    public void setPasajero(Pasajero pasajero) {
-        this.pasajero = pasajero;
-    }
-
     public Vuelo getVuelo() {
         return vuelo;
     }
 
-    public void setVuelo(Vuelo vuelo) {
-        this.vuelo = vuelo;
-    }
-
     public Set<Equipaje> getEquipajes() {
-        return equipajes;
+        return Collections.unmodifiableSet(equipajes);
     }
 
-    public void setEquipajes(Equipaje... equipajes) {
-        this.equipajes = new HashSet<>();
+    public void addEquipajes(Equipaje... equipajes) {
+        if (equipajes == null) {
+            throw new IllegalArgumentException("Equipajes no puede ser null");
+        }
+
         for (Equipaje equipaje : equipajes) {
-            this.equipajes.add(equipaje);
+            if (equipaje == null) {
+                throw new IllegalArgumentException("El equipaje no puede ser null");
+            }
+            if (equipaje.getBillete() != null && equipaje.getBillete() != this) {
+                throw new IllegalStateException("El equipaje ya pertenece a otro billete");
+            }
+        }
+
+        for (Equipaje equipaje : equipajes) {
+            if (this.equipajes.add(equipaje)) {
+                equipaje.asignarBillete(this);
+            }
         }
     }
 

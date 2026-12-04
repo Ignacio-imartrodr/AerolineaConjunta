@@ -2,6 +2,8 @@ package com.si.aerolinea.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.Set;
 
 import jakarta.persistence.CascadeType;
@@ -19,7 +21,7 @@ public class Reserva {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(unique = true, nullable = false)
+    @Column(unique = true, nullable = false, length = 6)
     private String localizador;
     @Column(nullable = false)
     private LocalDateTime fechaReserva;
@@ -29,40 +31,57 @@ public class Reserva {
     private BigDecimal importeTotal;
 
     @OneToMany(mappedBy = "reserva", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Billete> billetes;
+    private Set<Billete> billetes = new HashSet<>();
 
-    public Reserva(String localizador, LocalDateTime fechaReserva, String emailContacto, BigDecimal importeTotal) {
+    public Reserva(String localizador, LocalDateTime fechaReserva, String emailContacto, Billete... billetes) {
+        if (localizador == null || localizador.length() != 6) {
+            throw new IllegalArgumentException("El localizador debe ser 6 caracteres");
+        }
+        if (fechaReserva == null) {
+            throw new IllegalArgumentException("La fecha de reserva no puede ser null");
+        }
         this.localizador = localizador;
         this.fechaReserva = fechaReserva;
-        this.emailContacto = emailContacto;
-        this.importeTotal = importeTotal;
+        setEmailContacto(emailContacto);
+        this.importeTotal = BigDecimal.ZERO;
+
+        if (billetes == null || billetes.length == 0) {
+            throw new IllegalArgumentException("La reserva debe incluir al menos un billete");
+        }
+
+        for (Billete billete : billetes) {
+            if (billete == null) {
+                throw new IllegalArgumentException("El billete no puede ser null");
+            }
+            if (billete.getReserva() != null) {
+                throw new IllegalArgumentException("El billete no puede estar ya reservado");
+            }
+            if (billete.getPrecio() == null) {
+                throw new IllegalArgumentException("El precio del billete no puede ser null");
+            }
+        }
+        for (Billete billete : billetes) {
+            if (this.billetes.add(billete)) {
+                billete.asignarReserva(this);
+                this.importeTotal = this.importeTotal.add(billete.getPrecio());
+            }
+        }
     }
 
-    public Reserva() {
+    protected Reserva() {
+        this.importeTotal = BigDecimal.ZERO;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
-    }
-
-    public void setId(long id) {
-        this.id = id;
     }
 
     public String getLocalizador() {
         return localizador;
     }
 
-    public void setLocalizador(String localizador) {
-        this.localizador = localizador;
-    }
-
     public LocalDateTime getFechaReserva() {
         return fechaReserva;
-    }
-
-    public void setFechaReserva(LocalDateTime fechaReserva) {
-        this.fechaReserva = fechaReserva;
     }
 
     public String getEmailContacto() {
@@ -70,6 +89,9 @@ public class Reserva {
     }
 
     public void setEmailContacto(String emailContacto) {
+        if (emailContacto == null) {
+            throw new IllegalArgumentException("El email de contacto no puede ser nulo");
+        }
         this.emailContacto = emailContacto;
     }
 
@@ -77,16 +99,8 @@ public class Reserva {
         return importeTotal;
     }
 
-    public void setImporteTotal(BigDecimal importeTotal) {
-        this.importeTotal = importeTotal;
-    }
-
     public Set<Billete> getBilletes() {
-        return billetes;
-    }
-
-    public void setBilletes(Set<Billete> billetes) {
-        this.billetes = billetes;
+        return Collections.unmodifiableSet(billetes);
     }
 
     @Override

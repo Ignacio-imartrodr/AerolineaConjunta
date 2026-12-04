@@ -1,0 +1,9 @@
+Entrada 4 — 03/12/2026
+
+Prompt literal recibido en esta petición:
+Crea los archivo Service .java de todas las Entidades en src\main\java\com\si\aerolinea\servicie creando unicamente el esqueleto más basico posible sin añadir nada mas que el consructor y la etiqueta "@Service"
+
+Respuesta literal IA:
+Creé los ocho servicios faltantes en [servicie](C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/src/main/java/com/si/aerolinea/servicie): `AeropuertoService`, `AvionService`, `BilleteService`, `EquipajeService`, `ModeloAvionService`, `PasajeroService`, `ReservaService` y `TripulanteService`. Cada uno contiene `@Service` y un constructor vacío. Dejé intacto el `VueloService` existente.
+
+**Comprobación:** las nueve entidades tienen un servicio correspondiente. La compilación no pudo completarse por un error de sintaxis preexistente en [PasajeroRepository.java](C:/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/src/main/java/com/si/aerolinea/repository/PasajeroRepository.java:13); `git diff --check` señaló espacios finales preexistentes en ese mismo archivo.

@@ -3,8 +3,10 @@ Entrada 2 — 03/12/2026
 Prompt literal recibido en esta petición:
 Crea una entrada en la Bitacora con la pregunta anterior
 
-Pregunta anterior que se registra:
+Prompt literal de la petición anterior que se registra:
 Crea un archivo que añada ejemplos a la base de datos con un archivo sql externo donde estan todas las sentencias. Al terminar genera una entrada siguiendo @attachment:Plantilla entrada Bitácora.txt y añadela en @attachment:Bitacora de IA.txt
 
-Resultado y comprobación de la respuesta anterior:
+Respuesta literal IA:
+[No se conserva la respuesta exacta original. Solo se conservó el siguiente resumen:]
+
 Se configuró Spring Boot para cargar BD/datos_ejemplo.sql al iniciar después de actualizar el esquema. La ejecución del script mediante SQLite JDBC insertó 16 filas la primera vez y 0 al repetirlo; se comprobaron los registros en diez tablas. Maven no se pudo ejecutar porque el wrapper falló al buscar C:\Users\imartrodr\.m2.

@@ -2,6 +2,8 @@ package com.si.aerolinea.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -13,17 +15,25 @@ public class Tripulante {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column (unique = true)
+    
+    @Column(unique = true, nullable = false)
     private String codigoEmpleado;
+
+    @Column(nullable = false)
     private String nombre;
+
+    @Column(nullable = false)
     private String apellidos;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private Puesto puesto;
 
     public Tripulante(String codigoEmpleado, String nombre, String apellidos, Puesto puesto) {
         this.codigoEmpleado = codigoEmpleado;
         this.nombre = nombre;
         this.apellidos = apellidos;
-        this.puesto = puesto;
+        setPuesto(puesto);
     }
 
     public Tripulante() {
@@ -31,10 +41,6 @@ public class Tripulante {
 
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getCodigoEmpleado() {
@@ -66,6 +72,9 @@ public class Tripulante {
     }
 
     public void setPuesto(Puesto puesto) {
+        if (puesto == null) {
+            throw new IllegalArgumentException("El puesto no puede ser null");
+        }
         this.puesto = puesto;
     }
 

@@ -1,0 +1,53 @@
+Entrada 5 — 03/12/2026
+
+Prompt literal recibido en esta petición:
+[[PLAN]] Este archivo es la guía de creación del proyecto [README.md](file:///c%3A/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/10-aerolinea/README.md) y este [aerolinea.puml](file:///c%3A/Users/Usuario/Desktop/Prog/Proyectos%2FProyectosJava/AerolineaConjunta/10-aerolinea/aerolinea.puml) el esquema relacional, tenlos en cuenta para analiza e indicar que está mal y que nos falta sin decir como completarlo.
+
+Respuesta literal IA:
+Analicé el README, aerolinea.puml y la implementación actual. No modifiqué código ni documentación.
+
+Errores bloqueantes:
+- ReservaService no arranca: contiene una sentencia @Query mal situada dentro de la clase de servicio y usa una variable r que no está definida.
+- Al ejecutar .\mvnw.cmd test, Maven terminó con BUILD FAILURE: 3 tests ejecutados, 1 error y 0 fallos. El ApplicationContext falla por esos errores no resueltos de ReservaService.
+
+Incoherencias con la guía y el diagrama:
+- Vuelo.puertaEmbarque está anotada como obligatoria, pero README y diagrama indican que puede ser null hasta asignarla.
+- Avion.modelo está declarado opcional, mientras ModeloAvion–Avion se presenta como una relación obligatoria 1:0..*.
+- Billete tiene mal formada la restricción UNIQUE(vuelo_id, asiento): la cadena vuelo_id, asiento está dentro de un único nombre de columna en lugar de dos nombres separados.
+- El diagrama exige dos restricciones únicas; además, las únicas existentes no cubren todavía con certeza todos los casos de diseño.
+- Aeropuerto usa codigolata en vez del atributo codigoIata indicado por el README y el diagrama.
+- Vuelo, origen y destino usan relaciones @ManyToOne con opcionalidad por defecto, pero el diagrama los considera relaciones obligatorias.
+- Aeropuerto origen y destino no tienen una validación funcional que impida que sean iguales.
+- Tripulante no marca como obligatorios códigoEmpleado, nombre, apellidos y puesto.
+- Pasajero no marca como obligatorios numPasaporte, nombre, apellidos, nacionalidad y fechaNacimiento.
+- Equipaje no marca como obligatorios etiqueta, pesoKg y tipo; además, su relación con Billete no es obligatoria.
+- Faltan anotaciones @Enumerated en los campos que almacenan los enums EstadoVuelo, Puesto, ClaseBillete y TipoEquipaje.
+- Reserva usa @Column sobre una colección, tiene un constructor que no inicializa ni vincula billetes y no ofrece setters relacionados con fechaReserva e importeTotal.
+- Reserva no garantiza en sus datos el importe total ni la existencia inicial de los billetes exigidos por la composición.
+- Vuelo.setEstado intenta contar tripulantes, pero no impide realmente la transición a EMBARCANDO y no contempla con seguridad una colección nula.
+- La cardinalidad de tripulación del diagrama exige al menos dos tripulantes, pero la implementación no mantiene esa garantía de forma completa.
+
+Errores concretos en repositorios y servicios:
+- BilleteRepository declara aisgnarAsiento con un nombre con error, y el método no valida correctamente por vuelo: busca asientos en todos los vuelos, usa Integer.getInteger sobre el texto del asiento y calcula mal la posición de algunas letras.
+- El mismo método no valida todas las condiciones necesarias ni persiste de forma verificable el cambio.
+- VueloRepository desajusta el nombre de los parámetros respecto a la JPQL y declara el destino como Long cuando la consulta trabaja con ciudades.
+- VueloService obtiene el vuelo después de consultar billetes y no controla todas las referencias nulas; además, no tiene la semántica completa de ocupación exigida.
+- PasajeroService cuenta vuelos sin un límite temporal de último año y no implementa la consulta JPQL exigida.
+- ReservaService deja la consulta y el método de reservas con escala incompletos.
+- BilleteService está vacío y no cubre asignación ni reglas de billetes.
+- Faltan consultas y métodos para vuelos de mañana entre ciudades, ocupación por vuelo, pasajeros frecuentes al destino en el último año y reservas con escala.
+
+Faltan o están incompletos:
+- Validación de asiento según fila y letras válidas del ModeloAvion.
+- Restricciones únicas correctas en Vuelo y Billete.
+- Composición completa y bidireccional Reserva-Billete-Equipaje.
+- Comprobación funcional de origen distinto de destino y de fechas de salida/llegada coherentes.
+- Comprobación de comandante y copiloto antes de EMBARCANDO.
+- Implementación de la ampliación con entidad de asignación de tripulación si se necesita conservar el puesto desempeñado en cada vuelo.
+- Pruebas de las reglas, restricciones, consultas JPQL y errores de asignación descritos en los ejercicios.
+- Cobertura del script SQL frente a los nombres reales y los atributos definidos por el modelo JPA.
+
+Comprobación:
+- Se revisaron el README, aerolinea.puml y las clases Java de modelos, repositorios y servicios.
+- Se ejecutó .\mvnw.cmd test.
+- Resultado: BUILD FAILURE, con 3 tests ejecutados, 1 error y 0 fallos.

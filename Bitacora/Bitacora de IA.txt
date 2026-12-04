@@ -20,11 +20,12 @@ Cambié la prueba de integración JPA prevista por pruebas unitarias.
 Cómo comprobé que era correcto: casos probados, documentación consultada, etc.
 Ejecuté mvnw con -Dmaven.main.skip=true y -Dtest=AeropuertoTests: 2 pruebas pasaron. Consultas SQL confirmaron los registros y las relaciones de vuelos, aeropuertos, billetes, equipajes y tripulación.
 
-¿La IA se equivocó o usó algo no permitido? 
+¿La IA se equivocó o usó algo no permitido?
 Sí. La primera consulta DBCode usó aerolinea.db como nombre de base y falló, consulté las bases disponibles y corregí a main. 
 
 Código afectado:
 AeropuertoTests.java, normalizaCodigoDeAeropuertoAlAsignarlo() y rechazaCodigoDeAeropuertoNulo(). Marcado con // IA.
+Estado del historial: Incompleta. No existe un archivo conversacion_1.txt ni se conserva la respuesta literal original; puede completarse cuando se aporte el historial de esta conversación.
 ------------------------------------------------
 
 Entrada 2
@@ -80,5 +81,62 @@ Ejecuté el script mediante SQLite JDBC dentro de una transacción que revertí 
 ¿La IA se equivocó o usó algo no permitido? No
 
 Código afectado: BD/datos_ejemplo.sql; sin clases ni métodos Java.
+¿Lo marcaste con // IA?: No
+-------------------------------------
+
+Entrada 4
+________________
+Alumno: imartrodr
+Fecha: 03/12/2026
+Herramienta: GitHub Copilot en VS Code
+Forma de uso: Pareja
+Para qué: Crear los servicios básicos para todas las entidades JPA existentes.
+
+Mi prompt:
+Crea los archivo Service .java de todas las Entidades en src\main\java\com\si\aerolinea\servicie creando unicamente el esqueleto más basico posible sin añadir nada mas que el consructor y la etiqueta "@Service"
+
+Qué me respondió (resumen):
+Creó ocho clases Service para las entidades restantes, cada una anotada con @Service y con un constructor vacío; conservó el VueloService existente.
+
+Qué hice con la respuesta: La acepté tal cual
+
+Explica qué cambiaste o por qué la rechazaste:
+No realicé cambios posteriores.
+
+Cómo comprobé que era correcto: casos probados, documentación consultada, etc.
+Una comprobación mediante PowerShell confirmó que hay un servicio correspondiente para cada una de las nueve entidades y que los nuevos archivos no tienen espacios finales. `.\mvnw.cmd -q -DskipTests compile` no pudo compilar por un error de sintaxis preexistente en PasajeroRepository.java, línea 13. `git diff --check` detectó espacios finales preexistentes en ese mismo archivo.
+
+¿La IA se equivocó o usó algo no permitido?
+Sí. La primera comprobación de cobertura omitió Billete por el patrón de búsqueda usado; corregí la comprobación y el resultado confirmó la cobertura de las nueve entidades.
+
+Código afectado: AeropuertoService, AvionService, BilleteService, EquipajeService, ModeloAvionService, PasajeroService, ReservaService y TripulanteService; cada clase contiene un constructor vacío. También se modificaron Bitacora/conversaciones/conversacion_4.txt y Bitacora/Bitacora de IA.txt.
+¿Lo marcaste con // IA?: No
+-------------------------------------
+
+Entrada 5
+________________
+Alumno: imartrodr / scarbmora
+Fecha: 03/12/2026
+Herramienta: GitHub Copilot en VS Code
+Forma de uso: Revisor
+Para qué: Analizar el README y el diagrama PlantUML para indicar qué está mal o falta en la implementación sin explicar cómo completarlo.
+
+Mi prompt:
+[[PLAN]] Este archivo es la guía de creación del proyecto [README.md](file:///c%3A/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/10-aerolinea/README.md) y este [aerolinea.puml](file:///c%3A/Users/Usuario/Desktop/Prog/Proyectos/ProyectosJava/AerolineaConjunta/10-aerolinea/aerolinea.puml) el esquema relacional, tenlos en cuenta para analiza e indicar que está mal y que nos falta sin decir como completarlo.
+
+Qué me respondió (resumen):
+Realizó una auditoría sin modificar código. Indicó el bloqueo por errores en ReservaService, las incoherencias de mapeo JPA y restricciones únicas, los defectos de repositorios y servicios, las reglas funcionales ausentes y la falta de pruebas. Confirmó el estado de Maven mediante la ejecución de las pruebas.
+
+Qué hice con la respuesta: La modifiqué
+
+Explica qué cambiaste o por qué la rechazaste:
+El usuario utilizó el análisis para arreglar y terminar el código, por lo que la identificación de problemas sirvió como guía y no se mantuvo como salida aislada.
+
+Cómo comprobé que era correcto: casos probados, documentación consultada, etc.
+Se revisaron README.md, aerolinea.puml y las clases Java principales de modelo, repositorios y servicios. Se ejecutó .\mvnw.cmd test y terminó con BUILD FAILURE: 3 tests ejecutados, 1 error y 0 fallos; el error procede de ReservaService.
+
+¿La IA se equivocó o usó algo no permitido? No
+
+Código afectado: Ninguno.
 ¿Lo marcaste con // IA?: No
 -------------------------------------

@@ -1,0 +1,7 @@
+Entrada N — [Fecha en formato dd/mm/aaaa]
+
+Prompt literal recibido en esta petición:
+[Prompt principal enviado literalmente por el usuario]
+
+Respuesta literal IA:
+[Respuesta final completa entregada por la IA]

@@ -26,8 +26,8 @@ public class Avion {
     @Column(nullable = false)
     private boolean activo;
 
-    @ManyToOne(optional = true)
-    @JoinColumn(name = "modelo_id", nullable = true)
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "modelo_id", nullable = false)
     private ModeloAvion modelo;
 
     public Avion(String matricula, LocalDate fechaFabricacion, boolean activo, ModeloAvion modelo) {
@@ -42,10 +42,6 @@ public class Avion {
 
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getMatricula() {

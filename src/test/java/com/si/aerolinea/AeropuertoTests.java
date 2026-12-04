@@ -13,15 +13,15 @@ class AeropuertoTests {
     @Test
     void normalizaCodigoDeAeropuertoAlAsignarlo() {
         Aeropuerto aeropuerto = new Aeropuerto("MAD", "Barajas", "Madrid", "España");
-        aeropuerto.setCodigolata("  mad ");
+        aeropuerto.setCodigoIata("  mad ");
 
-        assertEquals("MAD", aeropuerto.getCodigolata());
+        assertEquals("MAD", aeropuerto.getCodigoIata());
     }
 
     @Test
     void rechazaCodigoDeAeropuertoNulo() {
         Aeropuerto aeropuerto = new Aeropuerto("MAD", "Barajas", "Madrid", "España");
 
-        assertThrows(IllegalArgumentException.class, () -> aeropuerto.setCodigolata(null));
+        assertThrows(IllegalArgumentException.class, () -> aeropuerto.setCodigoIata(null));
     }
 }

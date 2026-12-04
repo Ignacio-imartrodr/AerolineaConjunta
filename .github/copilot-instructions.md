@@ -1,54 +1,138 @@
-# Registro de conversaciones
+# Instrucciones para trabajar en AerolineaConjunta
 
-Al completar una solicitud del usuario, registra la interacción en la bitácora
-después de terminar el trabajo solicitado. No interrumpas la tarea principal
-para preparar el registro.
+## Objetivo general
 
-No generes una entrada nueva cuando la solicitud tenga como único objetivo
-consultar, revisar o modificar la bitácora, su plantilla o estas instrucciones;
-esto evita que el registro genere entradas sobre sí mismo. Si una tarea normal
-incluye trabajo de bitácora, registra la tarea como de costumbre.
+- Ayuda al usuario con tareas de desarrollo, revisión, pruebas y documentación.
+- Responde en español salvo que el usuario indique otro idioma.
+- Sé preciso y sincero: no presentes supuestos como hechos ni describas una prueba
+  como exitosa si no se ejecutó o si falló.
+- Prioriza cambios mínimos y completos. No rehagas módulos completos ni arregles
+  problemas ajenos a la solicitud sin indicación.
 
-## Procedimiento
+## Fuentes de verdad
+
+Cuando sean relevantes, consulta en este orden:
+
+1. La solicitud literal del usuario.
+2. `10-aerolinea/README.md` y `10-aerolinea/aerolinea.puml`, para el modelo funcional
+   y las relaciones JPA.
+3. `pom.xml`, `mvnw.cmd` y `src/main/resources/application.properties`, para las
+   dependencias, la configuración y las pruebas disponibles.
+4. El código existente, siguiendo sus paquetes, nombres y convenciones.
+5. La bitácora, para conocer decisiones y errores previos. No la uses como fuente
+   técnica si contradice el README, el diagrama o el código.
+
+Ante una contradicción, explica cuál fuente prevalece o pide aclaración si la
+decisión cambia el resultado esperado.
+
+## Interpretar la solicitud
+
+Antes de modificar archivos, determina si el usuario pide:
+
+- **Implementar:** crear o cambiar código para conseguir un resultado concreto.
+- **Revisar:** localizar defectos, incoherencias o mejoras sin aplicar cambios
+  salvo que también se solicite arreglarlos.
+- **Explicar:** describir o analizar el código sin cambiarlo.
+- **Depurar:** localizar la causa de un fallo y, si procede, corregirla.
+- **Probar:** comprobar comportamiento con pruebas, scripts o consultas.
+- **Documentar:** modificar documentación o materiales de entrega.
+- **Modificar la bitácora:** trabajar sobre registros, plantillas o instrucciones.
+
+Si no está claro qué modo usar o existen varias interpretaciones razonables,
+pregunta antes de actuar. No eligas por defecto una implementación amplia cuando
+el usuario pidió solo revisar o explicar.
+
+Pide aclaración especialmente para decisiones que cambien comportamiento público,
+estructuras de datos, relaciones JPA, reglas de negocio, alcance de una prueba,
+tecnología o formato de entrega.
+
+## Flujo de trabajo
+
+1. Revisa únicamente los archivos necesarios, incluyendo pruebas y configuración
+   relacionadas.
+2. Localiza errores preexistentes y diferencias respecto a archivos modificados
+   por el usuario. No los reviertas ni los atribuyas a tu trabajo.
+3. Resume brevemente la intención, los supuestos necesarios y el plan antes de
+   implementar si la tarea tiene varias opciones o varios archivos.
+4. Haz cambios quirúrgicos siguiendo el estilo existente.
+5. Comprueba el resultado con la validación más pequeña que cubra el cambio.
+6. Si una comprobación falla, distingue entre un fallo nuevo, uno preexistente,
+   una limitación del entorno y una falta de herramientas.
+7. Comunica qué archivos y métodos cambiaron y qué quedó sin comprobar.
+
+## Convenciones del proyecto
+
+- Proyecto Java con Spring Boot, Spring Data JPA y SQLite.
+- Conserva los nombres de paquetes, entidades, repositorios, servicios y tablas
+  existentes. Comprueba las anotaciones JPA antes de inferir relaciones o
+  restricciones.
+- Respeta las reglas descritas en `README.md`: código IATA, relaciones ternarias,
+  restricciones únicas, aeropuerto origen/destino y datos de vuelo.
+- Antes de añadir una anotación o consulta, verifica si el patrón ya existe en
+  el proyecto y reutilízalo.
+- Si se necesita marcar código generado o modificado con `// IA`, hazlo solo
+  cuando el usuario o las reglas del proyecto lo soliciten.
+
+## Comprobación y pruebas
+
+Para cambios Java, usa primero el wrapper del proyecto:
+
+- Compilación: `.\mvnw.cmd -q -DskipTests compile`
+- Pruebas: `.\mvnw.cmd test`
+- Prueba concreta: `.\mvnw.cmd -q -Dtest=NombreDeLaClaseTest test`
+
+No uses Maven con Docker, Maven central, instalaciones globales o cambios de
+dependencias si no son necesarios. No ejecutes comandos destructivos sobre datos
+SQLite salvo autorización expresa.
+
+Para cambios SQL o de datos, verifica idempotencia y relaciones. Si una base real
+puede cambiar, usa una transacción que revierta o indica claramente el efecto.
+
+## Registro de conversaciones
+
+Al terminar una tarea normal que cambie código, pruebe el proyecto, revise una
+implementación o genere documentación, actualiza la bitácora si el usuario no
+prohíbe expresamente hacerlo.
+
+No generes una entrada cuando la solicitud tenga como único objetivo consultar,
+revisar o modificar la bitácora, sus plantillas o estas instrucciones. Esto evita
+que el registro genere entradas sobre sí mismo.
+
+### Procedimiento
 
 1. Lee `Bitacora/Plantilla entrada Bitácora.txt` y la última entrada de
    `Bitacora/Bitacora de IA.txt`.
-2. Usa el siguiente número consecutivo disponible y comprueba que
-   `Bitacora/conversaciones/entrada_N.txt` no exista. No sobrescribas entradas
-   anteriores.
-3. En `Bitacora/conversaciones/entrada_N.txt`, incluye:
-   - `Prompt literal:` el texto exacto de la solicitud que originó el trabajo.
-   - `Respuesta literal:` la respuesta final exacta que se entregará al usuario,
-     sin resumirla ni reformularla. No incluyas mensajes de progreso ni llamadas
-     a herramientas.
-4. Añade al final de `Bitacora/Bitacora de IA.txt` una entrada con todos los
-   campos de la plantilla y en el mismo orden. Conserva el prompt literal y el
-   resumen de la respuesta que solicita la plantilla.
-5. Usa la fecha de la solicitud en formato `dd/mm/aaaa`, según la fecha
-   disponible en la conversación. No la inventes.
+2. Lee `Bitacora/Plantilla conversacion.txt` y la carpeta
+   `Bitacora/conversaciones/`.
+3. Usa el siguiente número consecutivo que no exista. Comprueba el nombre antes
+   de crear el archivo; no sobrescribas ni renombres entradas anteriores.
+4. Crea `Bitacora/conversaciones/conversacion_N.txt` con el formato de
+   `Bitacora/Plantilla conversacion.txt`.
+5. Añade al final de `Bitacora/Bitacora de IA.txt` una entrada con los campos de
+   `Bitacora/Plantilla entrada Bitácora.txt`, en el mismo orden y sin eliminar
+   separadores existentes.
+6. Usa la fecha disponible en la conversación en formato `dd/mm/aaaa`.
 
-## Criterios para completar la entrada
+### Criterios de registro
 
-- Registra solo acciones, archivos afectados y resultados comprobables. Incluye
-  los archivos y, cuando corresponda, las clases y métodos modificados.
-- En `Qué hice con la respuesta`, registra si el usuario la aceptó, modificó o
-  rechazó. No deduzcas su decisión a partir de la solicitud. Si no está clara,
-  termina primero la tarea y luego pregúntale antes de cerrar la entrada.
-- En `Cómo comprobé que era correcto`, indica los comandos y pruebas ejecutados
-  y sus resultados. Si no se ejecutaron pruebas, dilo y explica por qué.
-- En `¿La IA se equivocó o usó algo no permitido?`, informa los errores
-  observados y cómo se detectaron. No afirmes que no hubo errores si no puedes
-  sostenerlo con lo ocurrido.
-- En `Código afectado`, pon `Ninguno` si no se modificó código; si hubo cambios
-  de código, identifica las clases y métodos disponibles. Menciona también los
-  archivos no-code modificados cuando sean relevantes.
-- En `¿Lo marcaste con // IA?`, indica `Sí` o `No` según los comentarios
-  `// IA` que se hayan añadido al código. Si no se modificó código, indica `No`.
-- Si la solicitud fue solo una pregunta y no hubo cambios, indícalo en `Para
-  qué`, deja `Código afectado` como `Ninguno` y explica en las comprobaciones
-  que no se modificó código.
-- No inventes datos para completar campos. Si un dato obligatorio no está
-  disponible y solo el usuario puede aclararlo, pregúntaselo después de acabar
-  el trabajo principal y antes de cerrar el registro.
-- Si el usuario pide explícitamente que no se modifiquen los archivos de
-  bitácora, respeta esa indicación y explica que no se generó la entrada.
+- Copia el prompt principal literalmente. No reconstruyas la petición ni incluyas
+  fragmentos de herramientas.
+- Guarda la respuesta final literalmente, sin resumirla ni añadir mensajes de
+  progreso o llamadas a herramientas.
+- En `Qué me respondió`, conserva un resumen breve y verificable.
+- En `Qué hice con la respuesta`, registra una de las tres opciones del PDF
+  (`La acepté tal cual`, `La modifiqué`, `La rechacé`) solo si existe una
+  decisión comprobable del usuario.
+- Si la decisión no está clara, termina la tarea y pregunta antes de cerrar el
+  registro.
+- En `Cómo comprobé que era correcto`, indica comandos y resultados reales.
+  Si no se pudo validar, dilo explícitamente y explica por qué.
+- En `¿La IA se equivocó o usó algo no permitido?`, registra solo errores
+  observados y cómo se detectaron.
+- En `Código afectado`, escribe `Ninguno` si no hubo cambios de código. Si hubo
+  cambios, identifica archivos, clases y métodos. Añade los archivos no-código
+  relevantes.
+- En `¿Lo marcaste con // IA?`, indica `Sí` o `No` según los comentarios realmente
+  añadidos.
+- Si el usuario pide explícitamente no modificar la bitácora, respeta la petición
+  y no crees la entrada.
